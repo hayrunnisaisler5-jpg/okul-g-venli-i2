@@ -1,0 +1,3461 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Okul Güvenliği ve Spor Alanları Yönetim Rehberi | Bütüncül Çözüm Portalı</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Fredoka & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Tone.js (Oyun Ses Sentezleyici Motoru - Harici Ses Dosyası Gerektirmez) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --emerald: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+
+      /* Tema Değişkenleri (Varsayılan: Aydınlık) */
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f1f5f9;
+      --bg-surface-subtle: #f8fafc;
+      --bg-nav: rgba(255, 255, 255, 0.94);
+      --border-soft: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-primary: #2563eb;
+      --accent-primary-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-soft-border: #bfdbfe;
+      --accent-text: #1d4ed8;
+      --badge-bg: #f1f5f9;
+      --badge-text: #334155;
+      --canvas-bg: #0f172a;
+      --canvas-grid: rgba(148, 163, 184, 0.14);
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    /* 1. AYDINLIK TEMA */
+    html[data-theme="light"] {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f1f5f9;
+      --bg-surface-subtle: #f8fafc;
+      --bg-nav: rgba(255, 255, 255, 0.94);
+      --border-soft: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-primary: #2563eb;
+      --accent-primary-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-soft-border: #bfdbfe;
+      --accent-text: #1d4ed8;
+      --badge-bg: #f1f5f9;
+      --badge-text: #334155;
+      --canvas-bg: #0f172a;
+      --canvas-grid: rgba(148, 163, 184, 0.14);
+    }
+
+    /* 2. KOYU TEMA */
+    html[data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-surface: #111827;
+      --bg-surface-alt: #1e293b;
+      --bg-surface-subtle: #0f172a;
+      --bg-nav: rgba(15, 23, 42, 0.94);
+      --border-soft: #1e293b;
+      --border-strong: #334155;
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #3b82f6;
+      --accent-primary-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-soft-border: rgba(59, 130, 246, 0.38);
+      --accent-text: #93c5fd;
+      --badge-bg: #1e293b;
+      --badge-text: #cbd5e1;
+      --canvas-bg: #020617;
+      --canvas-grid: rgba(148, 163, 184, 0.12);
+    }
+
+    /* 3. SİYAH & TURKUAZ TEMA */
+    html[data-theme="turquoise"] {
+      --bg-page: #040d10;
+      --bg-surface: #0b2229;
+      --bg-surface-alt: #0f2f38;
+      --bg-surface-subtle: #061519;
+      --bg-nav: rgba(4, 13, 16, 0.94);
+      --border-soft: #134e4a;
+      --border-strong: #14b8a6;
+      --text-main: #ecfeff;
+      --text-secondary: #99f6e4;
+      --text-muted: #5eead4;
+      --accent-primary: #14b8a6;
+      --accent-primary-hover: #0d9488;
+      --accent-soft: rgba(20, 184, 166, 0.18);
+      --accent-soft-border: rgba(45, 212, 191, 0.45);
+      --accent-text: #5eead4;
+      --badge-bg: #0f2f38;
+      --badge-text: #99f6e4;
+      --canvas-bg: #030a0c;
+      --canvas-grid: rgba(45, 212, 191, 0.18);
+    }
+
+    /* 4. SİYAH & TOZ PEMBE TEMA */
+    html[data-theme="dusty-pink"] {
+      --bg-page: #12090e;
+      --bg-surface: #26121c;
+      --bg-surface-alt: #361827;
+      --bg-surface-subtle: #190c13;
+      --bg-nav: rgba(18, 9, 14, 0.94);
+      --border-soft: #5c2640;
+      --border-strong: #d482a3;
+      --text-main: #fdf2f7;
+      --text-secondary: #f5c2d7;
+      --text-muted: #e598b8;
+      --accent-primary: #d482a3;
+      --accent-primary-hover: #be6689;
+      --accent-soft: rgba(212, 130, 163, 0.18);
+      --accent-soft-border: rgba(244, 168, 199, 0.45);
+      --accent-text: #f7bfd6;
+      --badge-bg: #361827;
+      --badge-text: #f5c2d7;
+      --canvas-bg: #0d060a;
+      --canvas-grid: rgba(244, 168, 199, 0.16);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Tema Uyumlu Yardımcı Sınıflar */
+    .theme-surface {
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      border-color: var(--border-soft);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .theme-surface-alt {
+      background-color: var(--bg-surface-alt);
+      color: var(--text-main);
+      border-color: var(--border-soft);
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .theme-surface-subtle {
+      background-color: var(--bg-surface-subtle);
+      color: var(--text-main);
+      border-color: var(--border-soft);
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .theme-section-band {
+      background-color: var(--bg-surface-alt);
+      border-color: var(--border-soft);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .theme-text-main {
+      color: var(--text-main);
+    }
+
+    .theme-text-secondary {
+      color: var(--text-secondary);
+    }
+
+    .theme-text-muted {
+      color: var(--text-muted);
+    }
+
+    .theme-accent-text {
+      color: var(--accent-text);
+    }
+
+    .theme-accent-soft {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: var(--accent-soft-border);
+    }
+
+    .theme-badge {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .theme-btn-primary {
+      background-color: var(--accent-primary);
+      color: #ffffff;
+    }
+    html[data-theme="dusty-pink"] .theme-btn-primary {
+      color: #160910;
+    }
+    .theme-btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+    }
+
+    .theme-input {
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+    .theme-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Özel Kaydırma Çubuğu */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-surface-alt);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    /* Range Slider Özelleştirme */
+    input[type=range] {
+      -webkit-appearance: none;
+      background: transparent;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      cursor: pointer;
+      margin-top: -7px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+    input[type=range]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 6px;
+      cursor: pointer;
+      background: var(--border-strong);
+      border-radius: 9999px;
+    }
+
+    /* Sekme ve Geçiş Efektleri */
+    .sim-tab-active {
+      background-color: var(--accent-primary);
+      color: #ffffff;
+      border-color: var(--accent-primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+    }
+    html[data-theme="dusty-pink"] .sim-tab-active {
+      color: #160910;
+    }
+
+    .mindmap-node {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .mindmap-node:hover {
+      transform: translateY(-2px);
+    }
+
+    .glass-nav {
+      background: var(--bg-nav);
+      color: var(--text-main);
+      border-color: var(--border-soft);
+      backdrop-filter: blur(12px);
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .animate-pulse-soft {
+      animation: pulseSoft 2.5s infinite;
+    }
+
+    /* Tema Seçici Buton Stilleri */
+    .theme-pill {
+      transition: all 0.18s ease;
+    }
+    .theme-pill.active-theme {
+      box-shadow: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--accent-primary);
+      transform: scale(1.05);
+    }
+
+    /* ===================================================================== */
+    /* OKUL GÜVENLİĞİ ŞEFİ OYUNU ÖZEL STİLLERİ                               */
+    /* ===================================================================== */
+    .game-title {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .btn-game {
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
+    }
+    .btn-game:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4);
+    }
+    .btn-game:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+    }
+    .btn-game:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    @keyframes pulseAlert {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.12) translateY(-6px); }
+    }
+    .hazard-pin {
+      animation: pulseAlert 1s infinite ease-in-out;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -45px) scale(1.2); }
+    }
+    .floating-feedback {
+      animation: floatUp 1.1s ease-out forwards;
+      pointer-events: none;
+    }
+    .campus-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* BRAVO! & 😝 Emoji Kutlama Animasyonları */
+    @keyframes bravoPop {
+      0% { opacity: 0; transform: translate(-50%, 14px) scale(0.55) rotate(-5deg); }
+      20% { opacity: 1; transform: translate(-50%, -6px) scale(1.12) rotate(2deg); }
+      80% { opacity: 1; transform: translate(-50%, -18px) scale(1) rotate(-1deg); }
+      100% { opacity: 0; transform: translate(-50%, -38px) scale(0.92) rotate(0deg); }
+    }
+    .bravo-banner-anim {
+      animation: bravoPop 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes tongueBurst {
+      0% { opacity: 0; transform: translate(0, 12px) scale(0.4) rotate(0deg); }
+      18% { opacity: 1; transform: translate(var(--tx, 0px), var(--ty, -40px)) scale(1.25) rotate(var(--rot, 14deg)); }
+      82% { opacity: 1; transform: translate(calc(var(--tx, 0px) * 1.15), calc(var(--ty, -40px) - 36px)) scale(1.05) rotate(calc(var(--rot, 14deg) * -0.5)); }
+      100% { opacity: 0; transform: translate(calc(var(--tx, 0px) * 1.25), calc(var(--ty, -40px) - 72px)) scale(0.75) rotate(0deg); }
+    }
+    .tongue-emoji-particle {
+      position: absolute;
+      font-size: 2rem;
+      line-height: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+      animation: tongueBurst 2.15s ease-out forwards;
+    }
+
+    /* Toz Pembe Temada Kırmızı Şimşek & Shadow Animasyonları */
+    @keyframes redLightningFlash {
+      0% { opacity: 0; }
+      12% { opacity: 0.72; }
+      24% { opacity: 0.1; }
+      38% { opacity: 0.88; }
+      56% { opacity: 0.2; }
+      72% { opacity: 0.55; }
+      100% { opacity: 0; }
+    }
+    .red-lightning-flash-active {
+      animation: redLightningFlash 1.25s ease-out forwards;
+    }
+
+    @keyframes shadowFloatIn {
+      0% { opacity: 0; transform: translateY(22px) scale(0.92); }
+      14% { opacity: 1; transform: translateY(0px) scale(1); }
+      85% { opacity: 1; transform: translateY(-4px) scale(1); }
+      100% { opacity: 0; transform: translateY(14px) scale(0.95); }
+    }
+    .shadow-cameo-anim {
+      animation: shadowFloatIn 5.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-500 selection:text-white">
+
+  <!-- Toz Pembe Tema Kırmızı Şimşek Ekran Parıltısı -->
+  <div id="pink-lightning-overlay" class="fixed inset-0 pointer-events-none z-50 hidden" style="background: radial-gradient(circle at 50% 22%, rgba(239, 68, 68, 0.42), rgba(190, 24, 93, 0.18) 55%, transparent 80%);"></div>
+
+  <!-- ===================================================================== -->
+  <!-- SABİT ÜST MENÜ & CANLI DURUM BAR + 4 TEMA SEÇİCİ -->
+  <!-- ===================================================================== -->
+  <header class="glass-nav sticky top-0 z-40 border-b shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-2">
+        <!-- Marka / Proje Başlığı -->
+        <a href="#hero" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+            <i class="fa-solid fa-shield-halved text-base sm:text-lg"></i>
+          </div>
+          <div>
+            <span class="font-display font-bold text-xs sm:text-sm tracking-tight block leading-none theme-text-main">
+              Okul Güvenliği & Spor Tesisleri
+            </span>
+            <span class="text-[10px] sm:text-[11px] theme-text-muted font-medium hidden sm:block">
+              TS EN 1177 • Risk Analizi • Stratejik Çözüm Portalı
+            </span>
+          </div>
+        </a>
+
+        <!-- Masaüstü Navigasyon -->
+        <nav class="hidden xl:flex items-center gap-1 text-xs font-semibold">
+          <a href="#infografik" class="px-2.5 py-2 rounded-lg theme-text-secondary hover:theme-text-main hover:bg-white/5 transition">İnfografik</a>
+          <a href="#simulasyon" class="px-2.5 py-2 rounded-lg theme-text-secondary hover:theme-text-main hover:bg-white/5 transition">Simülasyon Lab</a>
+          <a href="#guvenlik-oyunu" class="px-2.5 py-2 rounded-lg bg-emerald-600/20 text-emerald-400 border border-emerald-500/35 hover:bg-emerald-600/30 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-gamepad"></i> Güvenlik Şefi Oyunu
+          </a>
+          <a href="#zihin-haritasi" class="px-2.5 py-2 rounded-lg theme-text-secondary hover:theme-text-main hover:bg-white/5 transition">Zihin Haritası</a>
+          <a href="#gorsel-rehber" class="px-2.5 py-2 rounded-lg theme-text-secondary hover:theme-text-main hover:bg-white/5 transition">Görseller</a>
+          <a href="#rapor-ozeti" class="px-2.5 py-2 rounded-lg theme-text-secondary hover:theme-text-main hover:bg-white/5 transition">Teknik Rapor</a>
+        </nav>
+
+        <!-- Sağ: 4 Tema Seçici + Canlı Skor & Bütçe + Mobil Menü Butonu -->
+        <div class="flex items-center gap-2">
+          <!-- 4 Tema Seçici (Aydınlık, Koyu, Siyah-Turkuaz, Siyah-Toz Pembe) -->
+          <div class="flex items-center gap-1 p-1 rounded-xl theme-surface-alt border" role="group" aria-label="Tema Seçici">
+            <button type="button" onclick="setTheme('light')" data-theme-btn="light" title="Aydınlık Tema" aria-label="Aydınlık Tema" class="theme-pill w-7 h-7 rounded-lg bg-white text-slate-900 border border-slate-300 flex items-center justify-center text-xs font-bold">
+              <i class="fa-solid fa-sun text-amber-500"></i>
+            </button>
+            <button type="button" onclick="setTheme('dark')" data-theme-btn="dark" title="Koyu Tema" aria-label="Koyu Tema" class="theme-pill w-7 h-7 rounded-lg bg-slate-900 text-slate-100 border border-slate-700 flex items-center justify-center text-xs font-bold">
+              <i class="fa-solid fa-moon text-indigo-300"></i>
+            </button>
+            <button type="button" onclick="setTheme('turquoise')" data-theme-btn="turquoise" title="Siyah-Turkuaz Tema" aria-label="Siyah-Turkuaz Tema" class="theme-pill w-7 h-7 rounded-lg bg-[#040d10] text-teal-300 border border-teal-500 flex items-center justify-center text-xs font-bold">
+              <i class="fa-solid fa-water"></i>
+            </button>
+            <button type="button" onclick="setTheme('dusty-pink')" data-theme-btn="dusty-pink" title="Siyah-Toz Pembe Tema" aria-label="Siyah-Toz Pembe Tema" class="theme-pill w-7 h-7 rounded-lg bg-[#12090e] text-pink-300 border border-pink-400 flex items-center justify-center text-xs font-bold">
+              <i class="fa-solid fa-bolt text-rose-400"></i>
+            </button>
+          </div>
+
+          <!-- Canlı Kurumsal Skor Göstergesi -->
+          <div class="hidden sm:flex items-center gap-1.5 theme-surface-alt border px-2.5 py-1.5 rounded-xl text-xs">
+            <i class="fa-solid fa-heart-pulse text-emerald-500"></i>
+            <span class="theme-text-muted hidden md:inline">Güvenlik:</span>
+            <strong id="header-safety-score" class="text-emerald-500">%72</strong>
+          </div>
+          <div class="hidden lg:flex items-center gap-1.5 theme-surface-alt border px-2.5 py-1.5 rounded-xl text-xs">
+            <i class="fa-solid fa-coins text-amber-500"></i>
+            <span class="theme-text-muted">Bütçe:</span>
+            <strong id="header-budget" class="theme-accent-text">150.000 ₺</strong>
+          </div>
+
+          <button type="button" onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-lg theme-surface-alt border theme-text-main" aria-label="Menüyü Aç">
+            <i class="fa-solid fa-bars text-sm"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobil / Tablet Menü -->
+    <div id="mobile-menu" class="hidden xl:hidden theme-surface border-t px-4 py-3 space-y-1 text-xs font-semibold">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2 border-b theme-surface-subtle">
+        <span class="theme-text-muted">Tema Seçin:</span>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" onclick="setTheme('light')" class="px-2.5 py-1 rounded-lg bg-white text-slate-900 border border-slate-300 text-[11px] font-bold">Aydınlık</button>
+          <button type="button" onclick="setTheme('dark')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white border border-slate-700 text-[11px] font-bold">Koyu</button>
+          <button type="button" onclick="setTheme('turquoise')" class="px-2.5 py-1 rounded-lg bg-[#040d10] text-teal-300 border border-teal-500 text-[11px] font-bold">Turkuaz</button>
+          <button type="button" onclick="setTheme('dusty-pink')" class="px-2.5 py-1 rounded-lg bg-[#12090e] text-pink-300 border border-pink-400 text-[11px] font-bold">Toz Pembe</button>
+        </div>
+      </div>
+      <a href="#infografik" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-white/5">1. İnfografik & Saha Verileri</a>
+      <a href="#simulasyon" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-white/5">2. İnteraktif Simülasyon Laboratuvarı</a>
+      <a href="#guvenlik-oyunu" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">3. Okul Güvenliği Şefi Oyunu</a>
+      <a href="#zihin-haritasi" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-white/5">4. Etkileşimli Zihin Haritası</a>
+      <a href="#gorsel-rehber" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-white/5">5. Saha & Standart Görselleri</a>
+      <a href="#rapor-ozeti" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-white/5">6. Teknik Rapor & Mevzuat</a>
+    </div>
+  </header>
+
+  <!-- TOZ PEMBE TEMA: GÜLÜMSEYEN SHADOW & KIRMIZI ŞİMŞEK KATMANI -->
+  <div id="shadow-pink-widget" class="hidden fixed bottom-5 left-4 sm:left-6 z-50 max-w-sm w-[calc(100vw-2rem)]">
+    <div id="shadow-pink-card" class="rounded-2xl bg-[#190c13]/95 border-2 border-pink-400/70 shadow-2xl p-3.5 backdrop-blur-md">
+      <div class="flex items-start gap-3">
+        <!-- Detaylı, Gülümseyen Shadow SVG Karakteri -->
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-b from-[#2b101d] to-[#12060c] border border-rose-500/50 flex items-center justify-center shrink-0 relative overflow-hidden">
+          <svg viewBox="0 0 120 120" class="w-15 h-15" aria-label="Gülümseyen Shadow">
+            <!-- Arka Kırmızı Şimşek Kıvılcımı -->
+            <path d="M98 10 L82 34 L93 36 L78 58" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+            <!-- Sol Kulak -->
+            <polygon points="34,42 18,12 46,28" fill="#18181b" stroke="#f43f5e" stroke-width="2" />
+            <polygon points="33,38 23,18 42,29" fill="#e11d48" />
+            <!-- Sağ Kulak -->
+            <polygon points="86,42 102,12 74,28" fill="#18181b" stroke="#f43f5e" stroke-width="2" />
+            <polygon points="87,38 97,18 78,29" fill="#e11d48" />
+            <!-- Arka Dikenler (Kırmızı Şeritli) -->
+            <path d="M24 52 Q6 56 12 72 Q22 70 30 64" fill="#18181b" stroke="#ef4444" stroke-width="2" />
+            <path d="M96 52 Q114 56 108 72 Q98 70 90 64" fill="#18181b" stroke="#ef4444" stroke-width="2" />
+            <!-- Kafa -->
+            <ellipse cx="60" cy="60" rx="28" ry="26" fill="#18181b" stroke="#f472b6" stroke-width="1.5" />
+            <!-- Ön Dikenler -->
+            <path d="M46 36 Q38 18 28 25 Q35 35 42 42" fill="#18181b" stroke="#ef4444" stroke-width="1.8" />
+            <path d="M60 35 Q60 14 52 18 Q55 29 56 38" fill="#18181b" stroke="#ef4444" stroke-width="1.8" />
+            <path d="M74 36 Q82 18 92 25 Q85 35 78 42" fill="#18181b" stroke="#ef4444" stroke-width="1.8" />
+            <!-- Yüz / Muzzle Bölgesi -->
+            <path d="M40 56 Q60 48 80 56 Q84 72 60 78 Q36 72 40 56 Z" fill="#fce7f3" />
+            <!-- Gözler (Dostane, Parlak Kırmızı-Pembe İris) -->
+            <ellipse cx="50" cy="56" rx="6.5" ry="9" transform="rotate(-8 50 56)" fill="#ffffff" stroke="#18181b" stroke-width="1.5" />
+            <ellipse cx="70" cy="56" rx="6.5" ry="9" transform="rotate(8 70 56)" fill="#ffffff" stroke="#18181b" stroke-width="1.5" />
+            <circle cx="51" cy="57" r="3.4" fill="#e11d48" />
+            <circle cx="69" cy="57" r="3.4" fill="#e11d48" />
+            <circle cx="52.3" cy="55.5" r="1.4" fill="#ffffff" />
+            <circle cx="70.3" cy="55.5" r="1.4" fill="#ffffff" />
+            <!-- Burun -->
+            <ellipse cx="60" cy="63" rx="4.2" ry="2.6" fill="#18181b" />
+            <!-- Sıcak Gülümseme -->
+            <path d="M48 69 Q60 77 72 69" fill="none" stroke="#be185d" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Göğüs Kürkü -->
+            <path d="M46 84 L60 95 L74 84 L68 106 L52 106 Z" fill="#fce7f3" />
+          </svg>
+        </div>
+
+        <!-- Shadow Diyaloğu & Kontroller -->
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-pink-300 flex items-center gap-1">
+              <i class="fa-solid fa-bolt text-rose-500"></i> Shadow • Toz Pembe Modu
+            </span>
+            <button type="button" onclick="dismissShadowCameo()" class="text-pink-300/70 hover:text-white text-xs" title="Kapat" aria-label="Shadow Kartını Kapat">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <p id="shadow-dialogue-text" class="text-xs text-pink-100 mt-1 leading-snug font-medium">
+            Hızım kadar net bir kural var: Kaygan zemini ve açık kabloyu görünce şimşek gibi müdahale et!
+          </p>
+          <div class="mt-2 flex items-center gap-2">
+            <button type="button" onclick="triggerPinkLightningAndShadow(true)" class="px-2.5 py-1 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-white text-[10px] font-extrabold transition flex items-center gap-1">
+              <i class="fa-solid fa-bolt"></i> Şimşek & Shadow Çağırma
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Bildirim Alanı -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Görsel Büyütme (Lightbox) Modalı -->
+  <div id="image-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeImageModal()">
+    <div class="relative max-w-5xl w-full theme-surface rounded-2xl overflow-hidden border shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-5 py-3 border-b theme-surface-subtle">
+        <h4 id="modal-image-title" class="text-sm font-bold theme-text-main">Görsel Önizleme</h4>
+        <button type="button" onclick="closeImageModal()" class="w-8 h-8 rounded-lg theme-surface-alt border flex items-center justify-center theme-text-main" aria-label="Kapat">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-4 flex items-center justify-center bg-slate-950">
+        <img id="modal-image-src" src="" alt="" class="max-h-[78vh] w-auto rounded-xl object-contain" />
+      </div>
+      <div id="modal-image-desc" class="px-5 py-3 theme-surface text-xs theme-text-secondary border-t theme-surface-subtle"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BÖLÜM 1: HERO (GİRİŞ & VİZYON) -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative overflow-hidden theme-surface pt-14 pb-20 border-b">
+    <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(var(--accent-primary) 1px, transparent 1px); background-size: 28px 28px;"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full theme-accent-soft border text-xs font-semibold">
+            <i class="fa-solid fa-compass-drafting"></i> Bilimsel Risk Analizi & Mühendislik Standartları
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight theme-text-main">
+            Okul Bahçeleri ve Spor Tesislerinde <span class="theme-accent-text">Sıfır Önlenebilir Kaza</span> Hedefi
+          </h1>
+          <p class="theme-text-secondary text-sm sm:text-base leading-relaxed max-w-2xl">
+            Okul kazalarının %74,9'unun meydana geldiği bahçe ve spor alanlarını <strong>TS EN 1177</strong> darbe emici zemin standartları, biyomekanik koruyucu donanımlar ve proaktif İSG denetim matrisleriyle güvenli hale getiren bütüncül çözüm platformu.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#simulasyon" class="px-6 py-3.5 rounded-xl theme-btn-primary font-bold text-xs sm:text-sm shadow-lg transition flex items-center gap-2">
+              <i class="fa-solid fa-flask"></i> Simülasyon Laboratuvarını Aç
+            </a>
+            <a href="#guvenlik-oyunu" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-lg transition flex items-center gap-2">
+              <i class="fa-solid fa-gamepad"></i> Oyunu Oyna
+            </a>
+            <a href="#infografik" class="px-6 py-3.5 rounded-xl theme-surface-alt hover:opacity-90 theme-text-main border font-bold text-xs sm:text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-chart-column"></i> İnfografik & Verileri İncele
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Sağ Kart: Özet İstatistikler -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          <div class="theme-surface-subtle border p-5 rounded-2xl">
+            <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-person-falling text-lg"></i>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold theme-text-main">%74,9</div>
+            <div class="text-xs theme-text-muted mt-1">Okul bahçesinde gerçekleşen kaza oranı (1. Risk Bölgesi)</div>
+          </div>
+          <div class="theme-surface-subtle border p-5 rounded-2xl">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-user-shield text-lg"></i>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold theme-text-main">%79,2</div>
+            <div class="text-xs theme-text-muted mt-1">Bireysel davranış kaynaklı önlenebilir kaza payı</div>
+          </div>
+          <div class="theme-surface-subtle border p-5 rounded-2xl">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-layer-group text-lg"></i>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold theme-text-main">HIC &le; 1000</div>
+            <div class="text-xs theme-text-muted mt-1">TS EN 1177 kritik kafa yaralanması güvenlik sınırı</div>
+          </div>
+          <div class="theme-surface-subtle border p-5 rounded-2xl">
+            <div class="w-10 h-10 rounded-xl theme-accent-soft border flex items-center justify-center mb-3">
+              <i class="fa-solid fa-arrow-trend-down text-lg"></i>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold theme-text-main">%77'ye</div>
+            <div class="text-xs theme-text-muted mt-1">Koruyucu ekipman ile tibia kırığı riskinde azalma</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BÖLÜM 2: İNFOGRAFİK & SAHA EPİDEMİYOLOJİSİ -->
+  <!-- ===================================================================== -->
+  <section id="infografik" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider theme-accent-text">01 • Görsel Veri Özeti & Saha Bulguları</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold theme-text-main mt-1">Okul Güvenliği İnfografiği ve Kaza Haritası</h2>
+        <p class="text-sm theme-text-secondary mt-2 max-w-3xl">
+          48 okul ve 568 personelin katılımıyla gerçekleştirilen saha araştırması verileri ile standartlaştırılmış çözüm bileşenlerinin görsel özeti.
+        </p>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="openImageModal('unnamed.png', 'Okul Güvenliği ve Spor Alanları İnfografiği', 'Okul bahçesi ve spor tesislerindeki kaza istatistikleri, TS EN 1177 zemin kalınlıkları ve koruyucu önlemler özeti.')" class="px-4 py-2.5 rounded-xl theme-btn-primary text-xs font-bold transition flex items-center gap-2">
+          <i class="fa-solid fa-expand"></i> İnfografiği Tam Ekran Büyüt
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Sol: İnfografik Görseli -->
+      <div class="lg:col-span-5 theme-surface p-4 rounded-2xl border group">
+        <div class="relative overflow-hidden rounded-xl theme-surface-alt cursor-pointer" onclick="openImageModal('unnamed.png', 'Okul Güvenliği ve Spor Alanları İnfografiği', 'Okul bahçesi ve spor tesislerindeki kaza istatistikleri, TS EN 1177 zemin kalınlıkları ve koruyucu önlemler özeti.')">
+          <img src="unnamed.png" alt="Okul Güvenliği İnfografik" class="w-full h-auto object-cover group-hover:scale-[1.02] transition duration-300" onerror="this.onerror=null; this.src='https://placehold.co/600x850/0f172a/38bdf8?text=Okul+Guvenligi+Infografik';" />
+          <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/20 transition flex items-center justify-center">
+            <span class="opacity-0 group-hover:opacity-100 bg-slate-900/90 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow transition">
+              <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> İncelemek için tıklayın
+            </span>
+          </div>
+        </div>
+        <div class="mt-3 flex items-center justify-between text-xs theme-text-muted px-1">
+          <span><i class="fa-solid fa-image theme-accent-text mr-1"></i> Kaynak: Proje İnfografik Çalışması</span>
+          <span class="font-semibold theme-text-secondary">Yüksek Çözünürlük</span>
+        </div>
+      </div>
+
+      <!-- Sağ: İnteraktif Veri Kartları & Karşılaştırmalı İnfografik -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Mekânsal Risk Dağılımı İnfografik Kartı -->
+        <div class="theme-surface p-6 rounded-2xl border">
+          <div class="flex items-center justify-between mb-4 gap-2">
+            <h3 class="text-base font-bold theme-text-main flex items-center gap-2">
+              <i class="fa-solid fa-location-dot text-rose-500"></i> Kazaların Mekânsal Yoğunluğu (Devlet vs. Özel Okul)
+            </h3>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full theme-badge shrink-0">n = 568</span>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Bahçe -->
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1 gap-2">
+                <span class="theme-text-main">1. Okul Bahçesi (Açık Oyun & Spor Alanları)</span>
+                <span class="text-rose-500 shrink-0">Devlet: %74,9 • Özel: %67,9</span>
+              </div>
+              <div class="w-full h-3 theme-surface-alt rounded-full overflow-hidden">
+                <div class="bg-rose-500 h-full" style="width: 74.9%"></div>
+              </div>
+            </div>
+            <!-- Merdiven -->
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1 gap-2">
+                <span class="theme-text-main">2. Merdivenler (Bina İçi 1. Risk Noktası)</span>
+                <span class="text-amber-500 shrink-0">Devlet: %65,3 • Özel: %52,5</span>
+              </div>
+              <div class="w-full h-3 theme-surface-alt rounded-full overflow-hidden">
+                <div class="bg-amber-500 h-full" style="width: 65.3%"></div>
+              </div>
+            </div>
+            <!-- Sınıflar -->
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1 gap-2">
+                <span class="theme-text-main">3. Sınıflar (Sivri Köşe & Sabitlenmemiş Dolaplar)</span>
+                <span class="theme-accent-text shrink-0">Devlet: %59,9 • Özel: %56,2</span>
+              </div>
+              <div class="w-full h-3 theme-surface-alt rounded-full overflow-hidden">
+                <div class="bg-blue-500 h-full" style="width: 59.9%"></div>
+              </div>
+            </div>
+            <!-- Koridorlar -->
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1 gap-2">
+                <span class="theme-text-main">4. Koridorlar (Teneffüs Koşuşturması)</span>
+                <span class="text-indigo-500 shrink-0">Devlet: %58,6 • Özel: %56,2</span>
+              </div>
+              <div class="w-full h-3 theme-surface-alt rounded-full overflow-hidden">
+                <div class="bg-indigo-500 h-full" style="width: 58.6%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Temel Çözüm Sütunu -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="theme-surface p-5 rounded-2xl border">
+            <div class="w-9 h-9 rounded-xl theme-btn-primary flex items-center justify-center mb-3 text-sm">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <h4 class="font-bold text-sm theme-text-main">Mühendislik & Zemin</h4>
+            <p class="text-xs theme-text-secondary mt-1.5 leading-relaxed">
+              Düşme yüksekliğine (CFH) göre 10 mm – 30+ mm dökme EPDM veya kauçuk karo uygulaması ile HIC &le; 1000 standardı.
+            </p>
+          </div>
+          <div class="theme-surface p-5 rounded-2xl border">
+            <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-3 text-sm">
+              <i class="fa-solid fa-shield-virus"></i>
+            </div>
+            <h4 class="font-bold text-sm theme-text-main">Biyomekanik Koruma</h4>
+            <p class="text-xs theme-text-secondary mt-1.5 leading-relaxed">
+              EN 1078 kask, tekmelik, ağızlık ve propriyosepsiyon destekli koruyucu ayak bileği bandajı protokolleri.
+            </p>
+          </div>
+          <div class="theme-surface p-5 rounded-2xl border">
+            <div class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center mb-3 text-sm">
+              <i class="fa-solid fa-clipboard-check"></i>
+            </div>
+            <h4 class="font-bold text-sm theme-text-main">Denetim & Kriz Planı</h4>
+            <p class="text-xs theme-text-secondary mt-1.5 leading-relaxed">
+              Aylık periyodik İSG kontrol matrisi, atıl alanların ihyası ve Tek Yetkili Ses kriz iletişimi.
+            </p>
+          </div>
+        </div>
+
+        <!-- Kafa Travması İstatistiksel Kanıt Bandı -->
+        <div class="theme-surface-alt border p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-600/20 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-check-double"></i>
+            </div>
+            <div>
+              <div class="text-xs text-emerald-400 font-bold uppercase">İstatistiksel Anlamlılık (p = 0,016*)</div>
+              <div class="text-sm font-bold theme-text-main mt-0.5">Fiziki Önlemler Artırıldığında Kafa Travması %5,4'ten %1,2'ye Düşüyor</div>
+            </div>
+          </div>
+          <a href="#simulasyon" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shrink-0 transition">
+            Canlı Test Et &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BÖLÜM 3: İNTERAKTİF SİMÜLASYON LABORATUVARI (5 MODÜL) -->
+  <!-- ===================================================================== -->
+  <section id="simulasyon" class="py-16 theme-section-band border-y">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider theme-accent-text">02 • Etkileşimli Mühendislik & Karar Destek Ortamı</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold theme-text-main mt-1">Okul Güvenliği ve Spor Alanları Yönetim Simülasyonu</h2>
+        <p class="text-sm theme-text-secondary mt-1">
+          Aşağıdaki 5 etkileşimli modülü kullanarak düşme fiziğini test edin, bütçe yönetin, koruyucu ekipman seçin, denetim yapın ve acil durum senaryosunu yönetin.
+        </p>
+      </div>
+
+      <!-- Modül Sekmeleri -->
+      <div class="flex gap-2 overflow-x-auto pb-2">
+        <button type="button" onclick="switchSimTab('tab-tsen')" id="btn-tab-tsen" class="sim-tab-btn sim-tab-active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0 border">
+          <i class="fa-solid fa-layer-group"></i> 1. TS EN 1177 Zemin & Düşme Fiziği
+        </button>
+        <button type="button" onclick="switchSimTab('tab-epi')" id="btn-tab-epi" class="sim-tab-btn theme-surface theme-text-secondary border px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0">
+          <i class="fa-solid fa-chart-pie"></i> 2. Kaza Epidemiyolojisi & Kurum Simülatörü
+        </button>
+        <button type="button" onclick="switchSimTab('tab-bio')" id="btn-tab-bio" class="sim-tab-btn theme-surface theme-text-secondary border px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0">
+          <i class="fa-solid fa-person-running"></i> 3. Biyomekanik Ekipman & Bandajlama
+        </button>
+        <button type="button" onclick="switchSimTab('tab-audit')" id="btn-tab-audit" class="sim-tab-btn theme-surface theme-text-secondary border px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0">
+          <i class="fa-solid fa-clipboard-check"></i> 4. Periyodik Denetim & Atıl Alan İhyası
+        </button>
+        <button type="button" onclick="switchSimTab('tab-crisis')" id="btn-tab-crisis" class="sim-tab-btn theme-surface theme-text-secondary border px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0">
+          <i class="fa-solid fa-kit-medical"></i> 5. Acil Durum & Kriz Yönetimi
+        </button>
+      </div>
+
+      <!-- MODÜL 1: TS EN 1177 ZEMİN & DÜŞME FİZİĞİ -->
+      <div id="tab-tsen" class="sim-tab-panel theme-surface rounded-2xl border p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b theme-surface-subtle pb-4 mb-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold theme-accent-soft border mb-1">
+              <i class="fa-solid fa-flask"></i> İnteraktif Darbe Test Laboratuvarı
+            </span>
+            <h3 class="text-lg sm:text-xl font-bold theme-text-main">TS EN 1177 Kritik Düşme Yüksekliği (CFH), G<sub>max</sub> ve HIC Simülasyonu</h3>
+            <p class="text-xs sm:text-sm theme-text-secondary mt-1">
+              Oyun ekipmanı yüksekliğini ve zemin kaplama türünü değiştirerek çarpma anındaki ivmelenme (G<sub>max</sub> &le; 200g) ve Baş Yaralanması Kriteri (HIC &le; 1000) sınırlarını test edin.
+            </p>
+          </div>
+          <button type="button" onclick="triggerDropTest()" class="px-5 py-3 theme-btn-primary active:scale-95 font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2 shrink-0 text-xs sm:text-sm">
+            <i class="fa-solid fa-arrow-down-long"></i> Baş Formu Düşme Testini Başlat
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Sol Kontrol -->
+          <div class="lg:col-span-5 space-y-5 theme-surface-subtle p-5 rounded-2xl border">
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <label for="fall-height-slider" class="text-xs sm:text-sm font-bold theme-text-main">Serbest Düşme Yüksekliği</label>
+                <span id="fall-height-val" class="px-2.5 py-0.5 rounded-lg theme-btn-primary text-xs sm:text-sm font-bold">1.80 m</span>
+              </div>
+              <input id="fall-height-slider" type="range" min="0.5" max="3.5" step="0.1" value="1.8" class="w-full" oninput="updatePhysicsSim()" />
+              <div class="flex justify-between text-[11px] theme-text-muted mt-1">
+                <span>0.5 m (Alçak)</span>
+                <span>1.5 m (Standart)</span>
+                <span>2.5 m (Yüksek)</span>
+                <span>3.5 m (Ekstrem)</span>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs sm:text-sm font-bold theme-text-main mb-2">Zemin Kaplama Sistemi</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="surface-options">
+                <button type="button" onclick="selectSurface('concrete')" data-surface="concrete" class="surface-btn text-left p-3 rounded-xl border theme-surface transition">
+                  <div class="font-bold text-xs theme-text-main">Çıplak Beton / Asfalt</div>
+                  <div class="text-[11px] text-rose-500 font-medium">CFH: 0.0 m • Darbe emmez</div>
+                </button>
+                <button type="button" onclick="selectSurface('epdm10')" data-surface="epdm10" class="surface-btn text-left p-3 rounded-xl border theme-surface transition">
+                  <div class="font-bold text-xs theme-text-main">10 mm Dökme EPDM / Tartan</div>
+                  <div class="text-[11px] theme-text-muted">CFH: ~1.0 m • Yürüyüş yolları</div>
+                </button>
+                <button type="button" onclick="selectSurface('epdm13')" data-surface="epdm13" class="surface-btn text-left p-3 rounded-xl border theme-surface transition">
+                  <div class="font-bold text-xs theme-text-main">13 mm Tartan Sandwich (SW)</div>
+                  <div class="text-[11px] theme-text-muted">CFH: ~1.5 m • Standart kaydırak</div>
+                </button>
+                <button type="button" onclick="selectSurface('epdm20')" data-surface="epdm20" class="surface-btn text-left p-3 rounded-xl border-2 border-blue-500 theme-accent-soft transition">
+                  <div class="font-bold text-xs theme-text-main">20 mm Dökme EPDM / SBR</div>
+                  <div class="text-[11px] theme-accent-text font-medium">CFH: ~2.0 m • Saha & Yüksek kaydırak</div>
+                </button>
+                <button type="button" onclick="selectSurface('epdm25')" data-surface="epdm25" class="surface-btn text-left p-3 rounded-xl border theme-surface transition">
+                  <div class="font-bold text-xs theme-text-main">25 mm Dökme EPDM</div>
+                  <div class="text-[11px] theme-text-muted">CFH: ~2.5 m • Yüksek tırmanma</div>
+                </button>
+                <button type="button" onclick="selectSurface('tile40')" data-surface="tile40" class="surface-btn text-left p-3 rounded-xl border theme-surface transition">
+                  <div class="font-bold text-xs theme-text-main">30+ mm Pres Kauçuk Karo</div>
+                  <div class="text-[11px] text-emerald-400 font-medium">CFH: &ge;3.0 m • Ekstrem oyun alanı</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between theme-surface p-3.5 rounded-xl border">
+              <div>
+                <div class="text-xs font-bold theme-text-main">Islak / Yağışlı Hava Koşulu</div>
+                <div class="text-[11px] theme-text-muted">Kayma ve ikincil düşme riskini simüle eder</div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="wet-surface-toggle" class="sr-only peer" onchange="updatePhysicsSim()" />
+                <div class="w-11 h-6 bg-slate-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Orta Canvas -->
+          <div class="lg:col-span-4 flex flex-col">
+            <div class="relative flex-1 min-h-[320px] rounded-2xl overflow-hidden border shadow-inner flex flex-col" style="background-color: var(--canvas-bg); border-color: var(--border-strong);">
+              <canvas id="drop-canvas" class="w-full h-full block"></canvas>
+              <div class="absolute top-3 left-3 bg-slate-900/85 backdrop-blur-sm text-white px-3 py-1.5 rounded-xl border border-slate-700 text-xs">
+                <span class="text-slate-400">Aktif CFH Limiti:</span>
+                <span id="canvas-cfh-badge" class="font-bold text-emerald-400 ml-1">2.00 m</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sağ Telemetri -->
+          <div class="lg:col-span-3 flex flex-col justify-between space-y-4">
+            <div class="theme-surface-subtle p-4 rounded-2xl border">
+              <div class="flex justify-between items-center text-xs font-bold theme-text-muted uppercase">
+                <span>Darbe İvmesi (G<sub>max</sub>)</span>
+                <span>Sınır: &le; 200g</span>
+              </div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span id="gmax-value" class="text-3xl font-extrabold text-emerald-500">117g</span>
+                <span id="gmax-badge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400">Düşük Risk</span>
+              </div>
+              <div class="w-full theme-surface-alt h-2.5 rounded-full mt-3 overflow-hidden">
+                <div id="gmax-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-300" style="width: 24%;"></div>
+              </div>
+              <p class="text-[11px] theme-text-muted mt-2">&lt;200g: Güvenli • 200-400g: Orta • &gt;400g: Kritik</p>
+            </div>
+
+            <div class="theme-surface-subtle p-4 rounded-2xl border">
+              <div class="flex justify-between items-center text-xs font-bold theme-text-muted uppercase">
+                <span>Baş Yaralanması (HIC)</span>
+                <span>Sınır: &le; 1000</span>
+              </div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span id="hic-value" class="text-3xl font-extrabold text-emerald-500">521</span>
+                <span id="hic-badge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400">TS EN 1177 Uygun</span>
+              </div>
+              <div class="w-full theme-surface-alt h-2.5 rounded-full mt-3 overflow-hidden">
+                <div id="hic-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-300" style="width: 35%;"></div>
+              </div>
+              <p class="text-[11px] theme-text-muted mt-2">HIC &gt; 1000 eşiği aşıldığında ağır kafa travması riski doğar.</p>
+            </div>
+
+            <div id="tsen-verdict-box" class="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 theme-text-main text-xs leading-relaxed">
+              <div class="font-bold text-emerald-400 flex items-center gap-1.5 mb-1">
+                <i class="fa-solid fa-circle-check"></i> Standart Onayı
+              </div>
+              <span id="tsen-verdict-text">Seçilen 20 mm EPDM zemin (~2.0m CFH), 1.80m düşme yüksekliği için TS EN 1177 standartlarını karşılamaktadır.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODÜL 2: KAZA EPİDEMİYOLOJİSİ & KURUM SİMÜLATÖRÜ -->
+      <div id="tab-epi" class="sim-tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 theme-surface rounded-2xl border p-5 sm:p-6 space-y-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold theme-accent-soft border mb-1">
+              <i class="fa-solid fa-sliders"></i> Önleyici Tedbir Bütçe Simülasyonu
+            </span>
+            <h3 class="text-lg font-bold theme-text-main">Okul Güvenlik Önlemleri & Kaza Azaltım Modeli</h3>
+            <p class="text-xs theme-text-secondary mt-1">
+              Tedbirleri aktif ederek 150.000 ₺ bütçe dahilinde mekânsal kaza sıklığını ve kafa travması oranını düşürün.
+            </p>
+          </div>
+
+          <div class="theme-surface-subtle p-2.5 rounded-xl border flex gap-2">
+            <button type="button" onclick="setSchoolBaseline('public')" id="btn-base-public" class="flex-1 py-2 px-3 rounded-lg text-xs font-bold theme-btn-primary transition">
+              Devlet Okulu Baz Verisi
+            </button>
+            <button type="button" onclick="setSchoolBaseline('private')" id="btn-base-private" class="flex-1 py-2 px-3 rounded-lg text-xs font-bold theme-surface theme-text-secondary border transition">
+              Özel Okul Baz Verisi
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            <label class="flex items-start justify-between p-3.5 rounded-xl border theme-surface-subtle hover:opacity-95 cursor-pointer transition">
+              <div class="pr-3">
+                <div class="text-xs font-bold theme-text-main">1. Bahçe & Oyun Alanı EPDM Zemin Revizyonu</div>
+                <div class="text-[11px] theme-text-muted">Bahçe düşmeleri (%74,9) ve kafa travmasını (-%68) azaltır.</div>
+                <span class="inline-block mt-1 text-[10px] font-bold theme-accent-soft border px-2 py-0.5 rounded">Maliyet: 45.000 ₺</span>
+              </div>
+              <input type="checkbox" id="int-yard" class="mt-1 w-5 h-5 accent-blue-600 rounded" onchange="recalculateEpidemiology()" />
+            </label>
+
+            <label class="flex items-start justify-between p-3.5 rounded-xl border theme-surface-subtle hover:opacity-95 cursor-pointer transition">
+              <div class="pr-3">
+                <div class="text-xs font-bold theme-text-main">2. Merdiven Kaydırmaz Bant & Küpeşte Güçlendirme</div>
+                <div class="text-[11px] theme-text-muted">Bina içi en yüksek risk noktası olan merdiven (%65,3) ve kayma riskini düşürür.</div>
+                <span class="inline-block mt-1 text-[10px] font-bold theme-accent-soft border px-2 py-0.5 rounded">Maliyet: 20.000 ₺</span>
+              </div>
+              <input type="checkbox" id="int-stairs" class="mt-1 w-5 h-5 accent-blue-600 rounded" onchange="recalculateEpidemiology()" />
+            </label>
+
+            <label class="flex items-start justify-between p-3.5 rounded-xl border theme-surface-subtle hover:opacity-95 cursor-pointer transition">
+              <div class="pr-3">
+                <div class="text-xs font-bold theme-text-main">3. Sınıf & Koridor Sivri Köşe / Dolap Sabitleme</div>
+                <div class="text-[11px] theme-text-muted">Çarpma (%76,4) ve kesilme (%11,8) yaralanmalarını sınırlar.</div>
+                <span class="inline-block mt-1 text-[10px] font-bold theme-accent-soft border px-2 py-0.5 rounded">Maliyet: 15.000 ₺</span>
+              </div>
+              <input type="checkbox" id="int-indoor" class="mt-1 w-5 h-5 accent-blue-600 rounded" onchange="recalculateEpidemiology()" />
+            </label>
+
+            <label class="flex items-start justify-between p-3.5 rounded-xl border theme-surface-subtle hover:opacity-95 cursor-pointer transition">
+              <div class="pr-3">
+                <div class="text-xs font-bold theme-text-main">4. Nöbetçi Öğretmen & Akran Davranış Eğitimi</div>
+                <div class="text-[11px] theme-text-muted">Kazaların %79,2'sini oluşturan bireysel davranış kaynaklı riskleri azaltır.</div>
+                <span class="inline-block mt-1 text-[10px] font-bold bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded">Maliyet: 5.000 ₺</span>
+              </div>
+              <input type="checkbox" id="int-behavior" class="mt-1 w-5 h-5 accent-blue-600 rounded" onchange="recalculateEpidemiology()" />
+            </label>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <div class="theme-surface rounded-2xl border p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="text-base font-bold theme-text-main">Mekânsal Kaza Sıklığı Simülasyonu</h4>
+              <span class="text-xs theme-text-muted font-medium">Saha Araştırması (n=568)</span>
+            </div>
+            <div class="space-y-4" id="spatial-bars-container"></div>
+          </div>
+
+          <div class="theme-surface rounded-2xl border p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <h4 class="text-base font-bold theme-text-main">Kaza Türlerine Göre Görülme Oranı Değişimi</h4>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">İstatistiksel Etki: p &lt; 0,05</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b theme-surface-subtle theme-text-muted uppercase">
+                    <th class="py-2.5 px-2">Kaza Türü</th>
+                    <th class="py-2.5 px-2">Devlet Baz</th>
+                    <th class="py-2.5 px-2">Özel Baz</th>
+                    <th class="py-2.5 px-2">Simüle Edilen</th>
+                    <th class="py-2.5 px-2">Anlamlılık</th>
+                  </tr>
+                </thead>
+                <tbody id="injury-table-body" class="divide-y divide-white/10"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODÜL 3: BİYOMEKANİK KORUMA -->
+      <div id="tab-bio" class="sim-tab-panel hidden theme-surface rounded-2xl border p-5 sm:p-6">
+        <div class="border-b theme-surface-subtle pb-4 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold theme-accent-soft border mb-1">
+            <i class="fa-solid fa-shield-virus"></i> Spor Biyomekaniği & Propriyosepsiyon
+          </span>
+          <h3 class="text-lg sm:text-xl font-bold theme-text-main">Branş Bazlı Koruyucu Ekipman ve Bandajlama Protokolü Simülatörü</h3>
+          <p class="text-xs sm:text-sm theme-text-secondary mt-1">
+            Spor branşını seçin ve NOCSAE, EN 1078, CE standartlarına uygun koruyucuları aktif ederek yaralanma riskindeki bilimsel düşüşü görün.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <label class="block text-xs font-bold uppercase theme-text-muted mb-2">1. Spor Branşı / Aktivite Seçin</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <button type="button" onclick="selectSport('football')" id="sport-football" class="sport-btn p-3 rounded-xl border-2 border-blue-500 theme-accent-soft font-bold text-xs flex flex-col items-center gap-1.5 transition">
+                  <i class="fa-solid fa-futbol text-lg"></i> Futbol
+                </button>
+                <button type="button" onclick="selectSport('basketball')" id="sport-basketball" class="sport-btn p-3 rounded-xl border theme-surface theme-text-secondary font-bold text-xs flex flex-col items-center gap-1.5 transition">
+                  <i class="fa-solid fa-basketball text-lg"></i> Basketbol
+                </button>
+                <button type="button" onclick="selectSport('volleyball')" id="sport-volleyball" class="sport-btn p-3 rounded-xl border theme-surface theme-text-secondary font-bold text-xs flex flex-col items-center gap-1.5 transition">
+                  <i class="fa-solid fa-volleyball text-lg"></i> Voleybol
+                </button>
+                <button type="button" onclick="selectSport('cycling')" id="sport-cycling" class="sport-btn p-3 rounded-xl border theme-surface theme-text-secondary font-bold text-xs flex flex-col items-center gap-1.5 transition">
+                  <i class="fa-solid fa-bicycle text-lg"></i> Paten / Bisiklet
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase theme-text-muted mb-2">2. Biyomekanik Koruyucu Donanım & Tesis Pedleri</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border theme-surface-subtle cursor-pointer hover:opacity-95 transition">
+                  <input type="checkbox" id="eq-shinguard" checked class="mt-1 w-4 h-4 accent-blue-600" onchange="updateBiomechanics()" />
+                  <div>
+                    <div class="text-xs font-bold theme-text-main">Tekmelik (Shin Guards)</div>
+                    <div class="text-[11px] theme-text-secondary">Tibia/fibula kırığı riskini %44 - %77 oranında azaltır.</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border theme-surface-subtle cursor-pointer hover:opacity-95 transition">
+                  <input type="checkbox" id="eq-taping" checked class="mt-1 w-4 h-4 accent-blue-600" onchange="updateBiomechanics()" />
+                  <div>
+                    <div class="text-xs font-bold theme-text-main">Koruyucu Ayak Bileği Bandajı</div>
+                    <div class="text-[11px] theme-text-secondary">Propriyosepsiyonu artırır; 1000 aktivitede 30 burkulmayı önler.</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border theme-surface-subtle cursor-pointer hover:opacity-95 transition">
+                  <input type="checkbox" id="eq-mouthguard" class="mt-1 w-4 h-4 accent-blue-600" onchange="updateBiomechanics()" />
+                  <div>
+                    <div class="text-xs font-bold theme-text-main">Ağızlık (Mouthguard)</div>
+                    <div class="text-[11px] theme-text-secondary">Orofasiyal ve diş yaralanması riskini 1,6 - 1,9 kat düşürür.</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border theme-surface-subtle cursor-pointer hover:opacity-95 transition">
+                  <input type="checkbox" id="eq-kneepad" class="mt-1 w-4 h-4 accent-blue-600" onchange="updateBiomechanics()" />
+                  <div>
+                    <div class="text-xs font-bold theme-text-main">Patella Destekli Dizlik & Direk Pedi</div>
+                    <div class="text-[11px] theme-text-secondary">Ön çapraz bağ lezyonu ve pota-dikme çarpmalarını önler.</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border theme-surface-subtle cursor-pointer hover:opacity-95 transition sm:col-span-2">
+                  <input type="checkbox" id="eq-helmet" class="mt-1 w-4 h-4 accent-blue-600" onchange="updateBiomechanics()" />
+                  <div>
+                    <div class="text-xs font-bold theme-text-main">EN 1078 Polistiren İç Astarlı Kask</div>
+                    <div class="text-[11px] theme-text-secondary">Yüksek hızlı aktivitelerde çarpma enerjisini şekil değiştirerek emer, beyin ivmelenmesini düşürür.</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 theme-surface-alt border rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider theme-text-muted">Biyomekanik Koruma İndeksi</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full theme-accent-soft border font-semibold">NOCSAE / CE Uyumlu</span>
+              </div>
+              <div class="mt-4 flex items-end gap-3">
+                <span id="bio-protection-score" class="text-4xl font-extrabold text-emerald-400">%78</span>
+                <span class="text-xs theme-text-secondary pb-1">Kümülatif Yaralanma Azaltımı</span>
+              </div>
+
+              <div class="mt-5 grid grid-cols-2 gap-3">
+                <div class="theme-surface p-3.5 rounded-xl border">
+                  <div class="text-[11px] theme-text-muted">1000 Aktivitede Önlenen Burkulma</div>
+                  <div id="bio-sprain-saved" class="text-lg sm:text-xl font-bold theme-accent-text mt-1">30 Vaka</div>
+                </div>
+                <div class="theme-surface p-3.5 rounded-xl border">
+                  <div class="text-[11px] theme-text-muted">Tibia Kırığı Risk Azaltımı</div>
+                  <div id="bio-tibia-saved" class="text-lg sm:text-xl font-bold text-emerald-400 mt-1">%44 - %77</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="theme-surface border rounded-xl p-4 text-xs theme-text-secondary space-y-2">
+              <div class="font-bold theme-text-main flex items-center gap-2">
+                <i class="fa-solid fa-dna theme-accent-text"></i> Aktif Koruma Mekanizması Özeti
+              </div>
+              <p id="bio-mechanism-desc" class="leading-relaxed">
+                Tekmelik, darbe enerjisini geniş tibia yüzeyine yayarken; ayak bileği bandajı cilt mekanoreseptörlerini uyararak inversiyon burkulmalarını sınırlar.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODÜL 4: PERİYODİK DENETİM & ATIL ALAN İHYASI -->
+      <div id="tab-audit" class="sim-tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 theme-surface rounded-2xl border p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b theme-surface-subtle pb-4 mb-4">
+            <div>
+              <h3 class="text-lg font-bold theme-text-main">Okul Güvenliği & Spor Tesisleri Periyodik Denetim Matrisi</h3>
+              <p class="text-xs theme-text-muted">Aylık / Dönemlik İSG ve Beden Eğitimi Kontrol Listesi</p>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl theme-surface-alt border text-xs font-bold theme-text-main shrink-0">
+              Uygunluk: <span id="audit-progress-text" class="theme-accent-text">4 / 6</span>
+            </div>
+          </div>
+          <div class="space-y-3" id="audit-matrix-list"></div>
+        </div>
+
+        <div class="lg:col-span-5 theme-surface rounded-2xl border p-5 sm:p-6 flex flex-col justify-between space-y-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 mb-1">
+              <i class="fa-solid fa-recycle"></i> Ağ Yönetişimi & Tesis Optimizasyonu
+            </span>
+            <h3 class="text-lg font-bold theme-text-main">Atıl Alan Dönüşümü & Finansman Planlayıcı</h3>
+            <p class="text-xs theme-text-secondary mt-1">
+              Kapalı salon eksikliğinde okul içi atıl alanları dönüştürün ve MEB EBYS mevzuatına uygun finansman modelini seçin.
+            </p>
+
+            <div class="mt-4 space-y-2.5">
+              <label for="idle-space-select" class="block text-xs font-bold theme-text-main">1. Atıl Mekan Seçimi</label>
+              <select id="idle-space-select" onchange="updateIdleSpaceSim()" class="theme-input w-full p-2.5 rounded-xl border text-xs font-semibold focus:outline-none">
+                <option value="basement">Bodrum Kat / Boş Depo &rarr; Masa Tenisi, Güreş, Judo & Jimnastik Salonu</option>
+                <option value="yard_corner">Bahçe Girintisi / Atıl Köşe &rarr; EPDM Kaplı 3x3 Basketbol & Mini Tırmanma</option>
+                <option value="corridor">Çok Amaçlı Geniş Koridor &rarr; Çarpma Pedli Düşük Riskli Egzersiz Parkuru</option>
+              </select>
+
+              <label for="funding-model-select" class="block text-xs font-bold theme-text-main pt-2">2. Stratejik Finansman & Yönetişim Modeli</label>
+              <select id="funding-model-select" onchange="updateIdleSpaceSim()" class="theme-input w-full p-2.5 rounded-xl border text-xs font-semibold focus:outline-none">
+                <option value="protocol">Gençlik ve Spor İl/İlçe Müd. & Üniversite İş Birliği Protokolü</option>
+                <option value="sponsor">MEB EBYS Hiyerarşisine Uygun Kurumsal Sponsorluk / Kitle Fonlaması</option>
+                <option value="public_budget">Yalnızca Kısıtlı Okul Genel Bütçesi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="theme-surface-subtle border rounded-2xl p-4 space-y-2.5 text-xs">
+            <div class="flex justify-between font-bold theme-text-main gap-2">
+              <span>Teknik Gereksinim:</span>
+              <span id="idle-tech-spec" class="theme-accent-text text-right">Mekanik Havalandırma + LED + Esnek PU/PVC</span>
+            </div>
+            <div class="flex justify-between font-bold theme-text-main gap-2">
+              <span>Kapasite Kazanımı:</span>
+              <span id="idle-capacity-gain" class="text-emerald-400 text-right">+45 Öğrenci / Ders Saati</span>
+            </div>
+            <p id="idle-governance-note" class="theme-text-secondary leading-relaxed pt-2 border-t theme-surface-subtle">
+              İş birliği protokolleri sayesinde antrenör ve tesis paylaşımı sağlanarak kamu bütçesi üzerindeki yük %70 azaltılır.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODÜL 5: ACİL DURUM & KRİZ YÖNETİMİ -->
+      <div id="tab-crisis" class="sim-tab-panel hidden theme-surface rounded-2xl border p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b theme-surface-subtle pb-4 mb-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-400 mb-1">
+              <i class="fa-solid fa-tower-broadcast animate-pulse-soft"></i> Canlı Operasyonel Kriz Simülasyonu
+            </span>
+            <h3 class="text-lg sm:text-xl font-bold theme-text-main">Acil Durum Müdahalesi & Dijital Kriz İletişimi Karar Ağacı</h3>
+            <p class="text-xs sm:text-sm theme-text-secondary mt-1">
+              Acil Durum Eylem Planı ilkeleri ve "Tek Yetkili Ses" kriz iletişimi protokollerine göre doğru müdahale sırasını yönetin.
+            </p>
+          </div>
+          <button type="button" onclick="resetCrisisSim()" class="px-4 py-2 rounded-xl theme-surface-alt border theme-text-main text-xs font-bold transition shrink-0">
+            <i class="fa-solid fa-rotate-left mr-1"></i> Senaryoyu Sıfırla
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 mb-6">
+          <div id="crisis-step-1-dot" class="h-2.5 flex-1 rounded-full bg-blue-600"></div>
+          <div id="crisis-step-2-dot" class="h-2.5 flex-1 rounded-full theme-surface-alt"></div>
+          <div id="crisis-step-3-dot" class="h-2.5 flex-1 rounded-full theme-surface-alt"></div>
+          <div id="crisis-step-4-dot" class="h-2.5 flex-1 rounded-full theme-surface-alt"></div>
+        </div>
+
+        <div id="crisis-stage-container" class="theme-surface-subtle border rounded-2xl p-5 sm:p-6 space-y-5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BÖLÜM 4: OKUL GÜVENLİĞİ ŞEFİ: RİSK & TESİS YÖNETİMİ OYUNU            -->
+  <!-- ===================================================================== -->
+  <section id="guvenlik-oyunu" class="py-16 theme-surface border-b relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <!-- Bölüm Başlığı -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">03 • Etkileşimli Yönetim Oyunu: Okul Güvenliği Şefi</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold theme-text-main mt-1">Okul Güvenliği Şefi: Risk & Tesis Yönetimi Oyunu</h2>
+          <p class="text-sm theme-text-secondary mt-1 max-w-3xl">
+            90 saniyelik eğitim döneminde yerleşke risk haritasında beliren anlık tehlikelere zamanında müdahale edin, <strong>TS EN 1177</strong> zemin yatırımları yapın ve <strong>MEB EBYS / GSB</strong> fonlarını yönetin.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs theme-text-secondary">
+          <span class="px-3 py-1.5 rounded-xl theme-surface-alt border">
+            <i class="fa-solid fa-volume-high text-emerald-400 mr-1"></i> Tone.js Canlı Ses Sentezleyici Aktif
+          </span>
+          <button type="button" onclick="spawnCelebrationBurst('BRAVO! Süper Müdahale!')" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 font-bold transition">
+            😝 BRAVO Testi
+          </button>
+        </div>
+      </div>
+
+      <!-- OYUN KONTEYNERİ -->
+      <div class="relative rounded-3xl bg-slate-900 text-white border-2 border-slate-700 shadow-2xl overflow-hidden select-none" id="game-wrapper">
+
+        <!-- BRAVO! & 😝 EMOJİ KUTLAMA KATMANI -->
+        <div id="celebration-overlay" class="pointer-events-none absolute inset-0 z-40 overflow-hidden"></div>
+
+        <!-- OYUN ÜST HUD (DURUM ÇUBUĞU) -->
+        <div id="game-hud" class="bg-slate-900 border-b border-slate-800 px-4 py-3.5 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <!-- Oyun Başlığı & Dönem Sayacı -->
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg border border-blue-400/30 shrink-0">
+                <i class="fa-solid fa-shield-cat text-xl text-white"></i>
+              </div>
+              <div>
+                <h3 class="game-title text-base sm:text-lg font-bold tracking-wide text-white leading-none">OKUL GÜVENLİĞİ ŞEFİ</h3>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="px-2 py-0.5 bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded text-xs font-bold" id="game-hud-day">1. DÖNEM - HAFTA 1</span>
+                  <span class="text-xs font-bold text-amber-300" id="game-hud-timer">Süre: 90s</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Canlı Oyun İstatistikleri -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+              <div class="bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700 flex items-center gap-2">
+                <i class="fa-solid fa-coins text-amber-400"></i>
+                <div>
+                  <div class="text-[10px] text-slate-400 uppercase font-bold">Okul Bütçesi</div>
+                  <div class="text-xs sm:text-sm font-extrabold text-amber-400" id="game-hud-budget">150.000 ₺</div>
+                </div>
+              </div>
+
+              <div class="bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700 flex items-center gap-2">
+                <i class="fa-solid fa-heart-pulse text-emerald-400"></i>
+                <div>
+                  <div class="text-[10px] text-slate-400 uppercase font-bold">Güvenlik Puanı</div>
+                  <div class="text-xs sm:text-sm font-extrabold text-emerald-400" id="game-hud-safety">60 / 100</div>
+                </div>
+              </div>
+
+              <div class="bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700 flex items-center gap-2">
+                <i class="fa-solid fa-kit-medical text-rose-400"></i>
+                <div>
+                  <div class="text-[10px] text-slate-400 uppercase font-bold">Önlenen Kaza</div>
+                  <div class="text-xs sm:text-sm font-extrabold text-white">
+                    <span id="game-hud-prevented" class="text-emerald-400">0</span>
+                    <span class="text-slate-500">/</span>
+                    <span id="game-hud-accidents" class="text-rose-400">0</span> Hata
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" onclick="toggleGameAudio()" id="game-btn-audio" class="p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl border border-slate-700 transition" title="Oyun Sesini Aç/Kapat">
+                <i class="fa-solid fa-volume-high"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANA OYUN SAHNESİ -->
+        <div class="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 relative">
+
+          <!-- SOL / ORTA: İNTERAKTİF OKUL YERLEŞKESİ HARİTASI (8 Kolon) -->
+          <div class="lg:col-span-8 flex flex-col gap-4">
+            <div class="relative w-full min-h-[450px] sm:min-h-[500px] bg-slate-950 rounded-3xl border-2 border-slate-800 shadow-inner overflow-hidden campus-grid p-4 flex flex-col justify-between" id="game-campus-map">
+
+              <div class="flex flex-wrap justify-between items-center gap-2 z-10 pointer-events-none">
+                <span class="px-3 py-1 bg-slate-800/90 backdrop-blur text-xs font-semibold text-slate-300 rounded-full border border-slate-700">
+                  <i class="fa-solid fa-location-dot text-blue-400 mr-1"></i> Yerleşke Risk Haritası (Tıkla ve Müdahale Et!)
+                </span>
+                <span class="px-3 py-1 bg-blue-950/90 text-xs font-bold text-blue-300 rounded-full border border-blue-800" id="game-active-hazards-badge">
+                  Aktif Tehlike: 0
+                </span>
+              </div>
+
+              <!-- 6 OKUL BÖLGESİ -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 my-auto z-10 py-3">
+                <div id="game-zone-yard" class="relative rounded-2xl bg-gradient-to-br from-emerald-950/80 to-slate-800/90 border-2 border-emerald-700/50 p-3 flex flex-col justify-between hover:border-emerald-400 transition-all min-h-[145px]">
+                  <div class="flex justify-between items-start gap-1">
+                    <span class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
+                      <i class="fa-solid fa-tree"></i> Okul Bahçesi
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 bg-rose-500/20 text-rose-300 rounded font-bold shrink-0">%74.9 Risk</span>
+                  </div>
+                  <div class="my-auto text-center py-2">
+                    <i class="fa-solid fa-children text-3xl text-emerald-500/40"></i>
+                    <div class="text-[11px] text-slate-300 mt-1" id="game-status-zone-yard">Zemin: Beton (Yüksek HIC!)</div>
+                  </div>
+                  <div class="text-[10px] text-emerald-400/90 font-medium truncate" id="game-upgrade-badge-yard">Standart: TS EN 1177 Bekleniyor</div>
+                </div>
+
+                <div id="game-zone-court" class="relative rounded-2xl bg-gradient-to-br from-orange-950/70 to-slate-800/90 border-2 border-orange-700/50 p-3 flex flex-col justify-between hover:border-orange-400 transition-all min-h-[145px]">
+                  <div class="flex justify-between items-start gap-1">
+                    <span class="text-xs font-bold text-orange-300 flex items-center gap-1.5">
+                      <i class="fa-solid fa-basketball"></i> Spor Sahası
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 bg-amber-500/20 text-amber-300 rounded font-bold shrink-0">Temas & Çarpma</span>
+                  </div>
+                  <div class="my-auto text-center py-2">
+                    <i class="fa-solid fa-futbol text-3xl text-orange-500/40"></i>
+                    <div class="text-[11px] text-slate-300 mt-1" id="game-status-zone-court">Potalar Korumasız</div>
+                  </div>
+                  <div class="text-[10px] text-orange-400/90 font-medium truncate" id="game-upgrade-badge-court">Ekipman: Tekmelik & Ped Eksik</div>
+                </div>
+
+                <div id="game-zone-stairs" class="relative rounded-2xl bg-gradient-to-br from-blue-950/80 to-slate-800/90 border-2 border-blue-700/50 p-3 flex flex-col justify-between hover:border-blue-400 transition-all min-h-[145px]">
+                  <div class="flex justify-between items-start gap-1">
+                    <span class="text-xs font-bold text-blue-300 flex items-center gap-1.5">
+                      <i class="fa-solid fa-stairs"></i> Merdivenler
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 bg-rose-500/20 text-rose-300 rounded font-bold shrink-0">%65.3 Risk</span>
+                  </div>
+                  <div class="my-auto text-center py-2">
+                    <i class="fa-solid fa-person-falling text-3xl text-blue-500/40"></i>
+                    <div class="text-[11px] text-slate-300 mt-1" id="game-status-zone-stairs">Kaydırmaz Bant Yok</div>
+                  </div>
+                  <div class="text-[10px] text-blue-400/90 font-medium truncate" id="game-upgrade-badge-stairs">Bina İçi 1. Sıra Risk</div>
+                </div>
+
+                <div id="game-zone-class" class="relative rounded-2xl bg-gradient-to-br from-indigo-950/80 to-slate-800/90 border-2 border-indigo-700/50 p-3 flex flex-col justify-between hover:border-indigo-400 transition-all min-h-[145px]">
+                  <div class="flex justify-between items-start gap-1">
+                    <span class="text-xs font-bold text-indigo-300 flex items-center gap-1.5">
+                      <i class="fa-solid fa-chalkboard-user"></i> Sınıflar
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 bg-indigo-500/20 text-indigo-300 rounded font-bold shrink-0">%59.9 Risk</span>
+                  </div>
+                  <div class="my-auto text-center py-2">
+                    <i class="fa-solid fa-chair text-3xl text-indigo-500/40"></i>
+                    <div class="text-[11px] text-slate-300 mt-1" id="game-status-zone-class">Davranışsal Risk (%79.2)</div>
+                  </div>
+                  <div class="text-[10px] text-indigo-400/90 font-medium truncate" id="game-upgrade-badge-class">Akran Bilinci Gerekli</div>
+                </div>
+
+                <div id="game-zone-basement" class="relative rounded-2xl bg-gradient-to-br from-purple-950/80 to-slate-800/90 border-2 border-purple-700/50 p-3 flex flex-col justify-between hover:border-purple-400 transition-all min-h-[145px]">
+                  <div class="flex justify-between items-start gap-1">
+                    <span class="text-xs font-bold text-purple-300 flex items-center gap-1.5">
+                      <i class="fa-solid fa-dungeon"></i> Atıl Bodrum
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 bg-purple-500/20 text-purple-300 rounded font-bold shrink-0">İhya Alanı</span>
+                  </div>
+                  <div class="my-auto text-center py-2">
+                    <i class="fa-solid fa-box-archive text-3xl text-purple-500/40"></i>
+                    <div class="text-[11px] text-slate-300 mt-1" id="game-status-zone-basement">Kullanım Dışı Depo</div>
+                  </div>
+                  <div class="text-[10px] text-purple-400/90 font-medium truncate" id="game-upgrade-badge-basement">PU Zemin & Aydınlatma Bekliyor</div>
+                </div>
+
+                <div id="game-zone-infirmary" class="relative rounded-2xl bg-gradient-to-br from-rose-950/80 to-slate-800/90 border-2 border-rose-700/50 p-3 flex flex-col justify-between hover:border-rose-400 transition-all min-h-[145px]">
+                  <div class="flex justify-between items-start gap-1">
+                    <span class="text-xs font-bold text-rose-300 flex items-center gap-1.5">
+                      <i class="fa-solid fa-truck-medical"></i> Revir & Kriz
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 bg-emerald-500/20 text-emerald-300 rounded font-bold shrink-0">112 & EBYS</span>
+                  </div>
+                  <div class="my-auto text-center py-2">
+                    <i class="fa-solid fa-suitcase-medical text-3xl text-rose-500/40"></i>
+                    <div class="text-[11px] text-slate-300 mt-1" id="game-status-zone-infirmary">Acil Müdahale Hazır</div>
+                  </div>
+                  <div class="text-[10px] text-rose-400/90 font-medium truncate" id="game-upgrade-badge-infirmary">Tek Yetkili Ses İlkesi</div>
+                </div>
+              </div>
+
+              <!-- Dinamik Tehlike Pinleri Katmanı -->
+              <div id="game-hazard-layer" class="absolute inset-0 pointer-events-none z-20"></div>
+            </div>
+
+            <!-- Alt Canlı Telsiz Akışı -->
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 flex items-center gap-3 shadow-md">
+              <span class="px-2.5 py-1 bg-blue-600 text-white text-[10px] font-extrabold rounded-lg uppercase tracking-wider shrink-0">
+                CANLI TELSİZ
+              </span>
+              <p class="text-xs sm:text-sm text-slate-300 truncate font-medium" id="game-radio-ticker">
+                Göreve başlamak için "Göreve Başla" butonuna tıklayın! Haritada beliren tehlike uyarılarına tıklayıp tesis yatırımları yapın.
+              </p>
+            </div>
+          </div>
+
+          <!-- SAĞ PANEL: TESİS YATIRIMLARI & AĞ YÖNETİŞİMİ MAĞAZASI (4 Kolon) -->
+          <div class="lg:col-span-4 bg-slate-950 rounded-3xl border border-slate-800 p-5 flex flex-col justify-between shadow-xl">
+            <div>
+              <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                <div>
+                  <h4 class="game-title text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-helmet-safety text-amber-400"></i> Tesis & Güvenlik Yatırımları
+                  </h4>
+                  <p class="text-[11px] text-slate-400">Kalıcı güvenlik yükseltmeleri satın al, kaza riskini düşür!</p>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 max-h-[385px] overflow-y-auto pr-1" id="game-upgrade-shop"></div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-800">
+              <button type="button" onclick="requestGameSponsorship()" id="game-btn-sponsor" class="btn-game w-full py-3 px-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-xs rounded-2xl flex items-center justify-between gap-2">
+                <span class="flex items-center gap-2 text-left">
+                  <i class="fa-solid fa-handshake-angle text-base shrink-0"></i>
+                  <span>EBYS Onaylı Sponsorluk / GSB Protokolü</span>
+                </span>
+                <span class="bg-black/30 px-2.5 py-1 rounded-lg text-amber-300 shrink-0" id="game-sponsor-cooldown">+75.000 ₺</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- OYUN İÇİ BAŞLANGIÇ & DÖNEM KARNESİ KATMANI -->
+        <div id="game-start-overlay" class="absolute inset-0 bg-slate-950/92 backdrop-blur-md z-30 flex items-center justify-center p-4 sm:p-6">
+          <div class="bg-slate-900 border-2 border-blue-500/40 rounded-3xl max-w-xl w-full p-6 sm:p-8 text-center shadow-2xl">
+            <div class="w-16 h-16 mx-auto bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center text-3xl text-white shadow-lg mb-4">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3 class="game-title text-2xl sm:text-3xl font-extrabold text-white" id="game-overlay-title">OKUL GÜVENLİĞİ ŞEFİ</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed" id="game-overlay-subtitle">
+              Eğitim kurumunun yeni <strong>İSG ve Spor Tesisleri Yöneticisi</strong> sensin! Okul bahçesindeki TS EN 1177 zemin standartlarından, sporcuların biyomekanik korumasına ve sosyal medya kriz yönetimine kadar tüm sorumluluk sende.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-5 text-left">
+              <div class="bg-slate-800/90 p-3 rounded-2xl border border-slate-700">
+                <div class="text-amber-400 text-lg mb-1"><i class="fa-solid fa-bolt"></i></div>
+                <div class="text-xs font-bold text-white">1. Hızlı Müdahale</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Haritada beliren tehlikelere büyümeden tıkla.</div>
+              </div>
+              <div class="bg-slate-800/90 p-3 rounded-2xl border border-slate-700">
+                <div class="text-emerald-400 text-lg mb-1"><i class="fa-solid fa-layer-group"></i></div>
+                <div class="text-xs font-bold text-white">2. Tesis Yatırımı</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">EPDM zemin, ped ve bantlarla riski kalıcı düşür.</div>
+              </div>
+              <div class="bg-slate-800/90 p-3 rounded-2xl border border-slate-700">
+                <div class="text-blue-400 text-lg mb-1"><i class="fa-solid fa-handshake"></i></div>
+                <div class="text-xs font-bold text-white">3. Ağ Yönetişimi</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">GSB protokolü ve EBYS sponsorluğu ile fon bul.</div>
+              </div>
+            </div>
+
+            <div id="game-gameover-stats" class="hidden mb-5 bg-slate-800 p-4 rounded-2xl border border-slate-700 grid grid-cols-3 gap-2">
+              <div>
+                <div class="text-[11px] text-slate-400">Final Güvenlik</div>
+                <div class="text-lg sm:text-xl font-extrabold text-emerald-400" id="game-end-safety">85/100</div>
+              </div>
+              <div>
+                <div class="text-[11px] text-slate-400">Önlenen Kaza</div>
+                <div class="text-lg sm:text-xl font-extrabold text-blue-400" id="game-end-prevented">12</div>
+              </div>
+              <div>
+                <div class="text-[11px] text-slate-400">Yönetim Derecesi</div>
+                <div class="text-sm sm:text-base font-extrabold text-amber-400 pt-1" id="game-end-rank">S+ GÜVENLİK LİDERİ</div>
+              </div>
+            </div>
+
+            <button type="button" onclick="startSafetyGame()" class="btn-game w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white game-title text-base sm:text-lg font-bold rounded-2xl tracking-wide">
+              <i class="fa-solid fa-play mr-2"></i> <span id="game-start-btn-text">GÖREVE BAŞLA</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ANLIK OLAY / KRİZ MÜDAHALE MODALI -->
+        <div id="game-event-modal" class="hidden absolute inset-0 bg-slate-950/85 backdrop-blur-sm z-40 flex items-center justify-center p-4">
+          <div class="bg-slate-900 border-2 border-slate-700 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-3 gap-2">
+              <span class="px-3 py-1 bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded-full text-xs font-extrabold flex items-center gap-1.5" id="game-modal-tag">
+                <i class="fa-solid fa-triangle-exclamation"></i> ACİL DURUM BİLDİRİMİ
+              </span>
+              <span class="text-xs font-bold text-amber-400 shrink-0" id="game-modal-timer-text">Kalan Süre: 14s</span>
+            </div>
+
+            <h4 class="game-title text-lg sm:text-xl font-bold text-white" id="game-modal-title">Olay Başlığı</h4>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2 bg-slate-800/80 p-4 rounded-2xl border border-slate-700 leading-relaxed" id="game-modal-desc">
+              Olay açıklaması.
+            </p>
+
+            <div class="mt-4 space-y-2.5" id="game-modal-options"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BÖLÜM 5: ZİHİN HARİTASI (MIND MAP) -->
+  <!-- ===================================================================== -->
+  <section id="zihin-haritasi" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider theme-accent-text">04 • Kavramsal Mimari & Sistem Haritası</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold theme-text-main mt-1">Okul Güvenliği ve Spor Alanları Yönetim Zihin Haritası</h2>
+        <p class="text-sm theme-text-secondary mt-2 max-w-3xl">
+          Projenin 6 ana disiplinini (Risk Analizi, TS EN 1177 Zemin Standartları, Biyomekanik Koruma, Atıl Alan İhyası, Kriz Yönetimi ve Denetim Matrisi) etkileşimli düğümler üzerinden inceleyin.
+        </p>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="expandAllMindmap()" class="px-3.5 py-2 rounded-xl theme-accent-soft border hover:opacity-90 text-xs font-bold transition">
+          <i class="fa-solid fa-folder-open mr-1"></i> Tüm Dalları Aç
+        </button>
+        <button type="button" onclick="collapseAllMindmap()" class="px-3.5 py-2 rounded-xl theme-surface-alt border hover:opacity-90 theme-text-main text-xs font-bold transition">
+          <i class="fa-solid fa-folder mr-1"></i> Tüm Dalları Daralt
+        </button>
+      </div>
+    </div>
+
+    <div class="theme-surface rounded-3xl border p-6 sm:p-8">
+      <!-- Merkez Kök -->
+      <div class="flex justify-center mb-8">
+        <div class="px-6 py-4 rounded-2xl theme-btn-primary shadow-xl text-center max-w-md">
+          <div class="text-[11px] uppercase tracking-widest opacity-85 font-bold">Merkez Strateji</div>
+          <h3 class="text-base sm:text-lg font-extrabold mt-1">Okul Güvenliği ve Spor Alanları Bütüncül Yönetim Sistemi</h3>
+          <p class="text-[11px] opacity-90 mt-1">Dallara tıklayarak alt bileşenleri ve teknik kriterleri genişletin</p>
+        </div>
+      </div>
+
+      <!-- 6 Ana Dal Grid -->
+      <div id="mindmap-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BÖLÜM 6: GÖRSEL REHBER & SAHA UYGULAMA ÖRNEKLERİ -->
+  <!-- ===================================================================== -->
+  <section id="gorsel-rehber" class="py-16 theme-section-band border-t">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider theme-accent-text">05 • Saha Görselleri & Teknik Uygulama Kanıtları</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold theme-text-main mt-1">Güvenli Spor Tesisleri, Darbe Emici Zeminler ve Koruyucu Donanımlar</h2>
+        <p class="text-sm theme-text-secondary mt-2 max-w-3xl">
+          Proje kapsamındaki zemin dönüşüm uygulamaları, koruyucu ekipman standartları ve okul içi güvenlik çözümlerine ait görsel galeri. Görsellere tıklayarak tam boy inceleyebilirsiniz.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Görsel 1 -->
+        <div class="theme-surface border rounded-2xl overflow-hidden group flex flex-col">
+          <div class="relative aspect-[4/3] bg-slate-950 overflow-hidden cursor-pointer" onclick="openImageModal('unnamed (1).png', 'TS EN 1177 Darbe Emici Zemin Katmanları', 'Dökme EPDM ve SBR kauçuk tabakalarının kritik düşme yüksekliğine (CFH) göre darbe enerjisini sönümleme yapısı.')">
+            <img src="unnamed (1).png" alt="TS EN 1177 Zemin Yapısı" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.onerror=null; this.src='https://placehold.co/600x450/1e293b/38bdf8?text=Zemin+Katmanlari';" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[10px] font-bold">TS EN 1177</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h4 class="font-bold text-sm theme-text-main">Darbe Emici EPDM & Kauçuk Sistemler</h4>
+              <p class="text-xs theme-text-secondary mt-1">10 mm – 30+ mm arası katman kalınlıklarıyla HIC &le; 1000 sınırını sağlayan saha kaplamaları.</p>
+            </div>
+            <button type="button" onclick="openImageModal('unnamed (1).png', 'TS EN 1177 Darbe Emici Zemin Katmanları', 'Dökme EPDM ve SBR kauçuk tabakalarının kritik düşme yüksekliğine (CFH) göre darbe enerjisini sönümleme yapısı.')" class="mt-3 text-xs font-bold theme-accent-text hover:underline text-left">
+              Büyüt & İncele &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Görsel 2 -->
+        <div class="theme-surface border rounded-2xl overflow-hidden group flex flex-col">
+          <div class="relative aspect-[4/3] bg-slate-950 overflow-hidden cursor-pointer" onclick="openImageModal('unnamed (2).png', 'Okul Bahçesi ve Oyun Alanı Güvenlik Düzenlemesi', 'Okul kazalarının %74,9 oranında yoğunlaştığı bahçe alanlarında zemin ve ekipman güvenliği entegrasyonu.')">
+            <img src="unnamed (2).png" alt="Okul Bahçesi Güvenliği" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.onerror=null; this.src='https://placehold.co/600x450/1e293b/10b981?text=Okul+Bahcesi';" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">Saha Analizi</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h4 class="font-bold text-sm theme-text-main">Okul Bahçesi & Spor Alanı Entegrasyonu</h4>
+              <p class="text-xs theme-text-secondary mt-1">Pota ve dikme koruyucu PVC pedleri ile güvenli oyun bölgesi sınırlandırması.</p>
+            </div>
+            <button type="button" onclick="openImageModal('unnamed (2).png', 'Okul Bahçesi ve Oyun Alanı Güvenlik Düzenlemesi', 'Okul kazalarının %74,9 oranında yoğunlaştığı bahçe alanlarında zemin ve ekipman güvenliği entegrasyonu.')" class="mt-3 text-xs font-bold text-emerald-400 hover:underline text-left">
+              Büyüt & İncele &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Görsel 3 -->
+        <div class="theme-surface border rounded-2xl overflow-hidden group flex flex-col">
+          <div class="relative aspect-[4/3] bg-slate-950 overflow-hidden cursor-pointer" onclick="openImageModal('unnamed (3).png', 'Biyomekanik Koruyucu Ekipman Standartları', 'Kask (EN 1078), tekmelik, ağızlık ve propriyosepsiyon destekli koruyucu bandaj uygulamaları.')">
+            <img src="unnamed (3).png" alt="Biyomekanik Koruyucular" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.onerror=null; this.src='https://placehold.co/600x450/1e293b/f59e0b?text=Koruyucu+Ekipman';" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-amber-600 text-white text-[10px] font-bold">Biyomekanik</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h4 class="font-bold text-sm theme-text-main">Bireysel Koruyucu Donanım (KKD)</h4>
+              <p class="text-xs theme-text-secondary mt-1">Tibia kırıklarını %77'ye kadar azaltan tekmelik ve burkulma önleyici bant protokolleri.</p>
+            </div>
+            <button type="button" onclick="openImageModal('unnamed (3).png', 'Biyomekanik Koruyucu Ekipman Standartları', 'Kask (EN 1078), tekmelik, ağızlık ve propriyosepsiyon destekli koruyucu bandaj uygulamaları.')" class="mt-3 text-xs font-bold text-amber-400 hover:underline text-left">
+              Büyüt & İncele &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Görsel 4 -->
+        <div class="theme-surface border rounded-2xl overflow-hidden group flex flex-col">
+          <div class="relative aspect-[4/3] bg-slate-950 overflow-hidden cursor-pointer" onclick="openImageModal('unnamed (4).png', 'Atıl Alan Dönüşümü ve Acil Durum Planlaması', 'Bodrum ve kullanılmayan okul alanlarının kapalı spor salonuna dönüştürülmesi ve İSG denetim kurgusu.')">
+            <img src="unnamed (4).png" alt="Atıl Alan Dönüşümü" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.onerror=null; this.src='https://placehold.co/600x450/1e293b/f43f5e?text=Atil+Alan+Ihyasi';" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-bold">Yönetişim</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h4 class="font-bold text-sm theme-text-main">Atıl Alan İhyası & Denetim Modeli</h4>
+              <p class="text-xs theme-text-secondary mt-1">Atıl mekanların çok amaçlı güvenli spor alanlarına kazandırılması ve periyodik kontrol sistemi.</p>
+            </div>
+            <button type="button" onclick="openImageModal('unnamed (4).png', 'Atıl Alan Dönüşümü ve Acil Durum Planlaması', 'Bodrum ve kullanılmayan okul alanlarının kapalı spor salonuna dönüştürülmesi ve İSG denetim kurgusu.')" class="mt-3 text-xs font-bold text-rose-400 hover:underline text-left">
+              Büyüt & İncele &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BÖLÜM 7: TEKNİK RAPOR & MEVZUAT REHBERİ (AKORDİYON & TABLO) -->
+  <!-- ===================================================================== -->
+  <section id="rapor-ozeti" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider theme-accent-text">06 • Bilimsel Rapor Dokümantasyonu</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold theme-text-main mt-1">Okul Güvenliği ve Spor Alanları Teknik Uygulama Raporu</h2>
+        <p class="text-sm theme-text-secondary mt-2 max-w-3xl">
+          Araştırma bulguları, TS EN 1177 teknik spesifikasyonları, biyomekanik koruma kanıtları ve kurumsal uygulama yönergelerinin yapılandırılmış özeti.
+        </p>
+      </div>
+      <!-- Rapor İçi Arama -->
+      <div class="relative w-full md:w-72">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 theme-text-muted text-xs"></i>
+        <input type="text" id="report-search" oninput="filterReportSections()" placeholder="Raporda ara (örn: HIC, merdiven, EBYS)..." class="theme-input w-full pl-9 pr-4 py-2.5 rounded-xl border text-xs focus:outline-none" />
+      </div>
+    </div>
+
+    <div id="report-sections-container" class="space-y-4">
+      <!-- Bölüm 1 -->
+      <div class="report-card theme-surface rounded-2xl border overflow-hidden">
+        <button type="button" onclick="toggleReportAccordion(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:opacity-95 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg theme-accent-soft border font-bold text-xs flex items-center justify-center shrink-0">01</span>
+            <h3 class="font-bold text-sm sm:text-base theme-text-main">Okul Kazalarının Epidemiyolojik Analizi ve Risk Faktörleri</h3>
+          </div>
+          <i class="fa-solid fa-chevron-down theme-text-muted transition-transform duration-200 rotate-180"></i>
+        </button>
+        <div class="px-6 pb-5 pt-2 text-xs sm:text-sm theme-text-secondary space-y-3 border-t theme-surface-subtle leading-relaxed">
+          <p>
+            48 okulda (568 çalışan) gerçekleştirilen saha araştırması verilerine göre, okul kazalarının mekânsal dağılımında <strong>okul bahçesi (%74,9 devlet; %67,9 özel)</strong> birinci sırada yer almaktadır. Bina içi alanlarda ise <strong>merdivenler (%65,3)</strong>, sınıflar (%59,9) ve koridorlar (%58,6) en yüksek riskli bölgelerdir.
+          </p>
+          <p>
+            Yaralanma türleri incelendiğinde en sık karşılaşılan vakalar <strong>düşme (%86,5)</strong>, çarpma (%76,4), kayma (%29,3) ve kırık/çıkık (%24,4) olarak kaydedilmiştir. Kazaların <strong>%79,2'si</strong> öğrencilerin dikkatsizlik, koşuşturma ve güvenlik kurallarına uymama gibi bireysel davranışlarından kaynaklanmaktadır. Fiziki güvenlik önlemlerinin eksiksiz uygulandığı okullarda kafa travması oranı <strong>%5,4'ten %1,2'ye</strong> düşmektedir (p = 0,016).
+          </p>
+        </div>
+      </div>
+
+      <!-- Bölüm 2 -->
+      <div class="report-card theme-surface rounded-2xl border overflow-hidden">
+        <button type="button" onclick="toggleReportAccordion(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:opacity-95 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs flex items-center justify-center shrink-0">02</span>
+            <h3 class="font-bold text-sm sm:text-base theme-text-main">TS EN 1177 Zemin Standartları ve Darbe Sönümleme Mühendisliği</h3>
+          </div>
+          <i class="fa-solid fa-chevron-down theme-text-muted transition-transform duration-200"></i>
+        </button>
+        <div class="hidden px-6 pb-5 pt-2 text-xs sm:text-sm theme-text-secondary space-y-3 border-t theme-surface-subtle leading-relaxed">
+          <p>
+            Çocuk oyun alanları ve açık spor sahalarında darbe emici zeminlerin temel referansı <strong>TS EN 1177</strong> standardıdır. Bu standart, bir çocuğun düşmesi halinde baş bölgesine etkiyen darbe ivmelenmesini (<strong>G<sub>max</sub> &le; 200g</strong>) ve Baş Yaralanması Kriterini (<strong>HIC &le; 1000</strong>) sınırlandırarak ölümcül veya kalıcı beyin hasarlarını önlemeyi amaçlar.
+          </p>
+          <div class="overflow-x-auto pt-1">
+            <table class="w-full text-left border-collapse text-xs border theme-surface-subtle rounded-xl">
+              <thead class="theme-surface-alt theme-text-main">
+                <tr>
+                  <th class="p-2.5 border-b theme-surface-subtle">Zemin Kaplama Türü</th>
+                  <th class="p-2.5 border-b theme-surface-subtle">Kalınlık</th>
+                  <th class="p-2.5 border-b theme-surface-subtle">Kritik Düşme Yüksekliği (CFH)</th>
+                  <th class="p-2.5 border-b theme-surface-subtle">Önerilen Kullanım Alanı</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/10">
+                <tr>
+                  <td class="p-2.5 font-semibold theme-text-main">Dökme EPDM / Tartan Full</td>
+                  <td class="p-2.5">10 mm</td>
+                  <td class="p-2.5">~1.0 metre</td>
+                  <td class="p-2.5">Yürüyüş yolları ve alçak aktivite alanları</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold theme-text-main">Tartan Sandwich (SW)</td>
+                  <td class="p-2.5">13 mm</td>
+                  <td class="p-2.5">~1.5 metre</td>
+                  <td class="p-2.5">Çok amaçlı okul sahaları ve standart kaydıraklar</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold theme-text-main">Dökme EPDM / SBR Sistem</td>
+                  <td class="p-2.5">20 - 25 mm</td>
+                  <td class="p-2.5">2.0 - 2.5 metre</td>
+                  <td class="p-2.5">Yüksek kaydırak ve tırmanma üniteleri çevresi</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold theme-text-main">Pres Kauçuk Karo Sistem</td>
+                  <td class="p-2.5">30 mm ve üzeri</td>
+                  <td class="p-2.5">&ge; 3.0 metre</td>
+                  <td class="p-2.5">Ekstrem düşme yüksekliğine sahip oyun parkları</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bölüm 3 -->
+      <div class="report-card theme-surface rounded-2xl border overflow-hidden">
+        <button type="button" onclick="toggleReportAccordion(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:opacity-95 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">03</span>
+            <h3 class="font-bold text-sm sm:text-base theme-text-main">Biyomekanik Koruyucu Ekipmanlar ve Tesis Çarpma Koruyucuları</h3>
+          </div>
+          <i class="fa-solid fa-chevron-down theme-text-muted transition-transform duration-200"></i>
+        </button>
+        <div class="hidden px-6 pb-5 pt-2 text-xs sm:text-sm theme-text-secondary space-y-3 border-t theme-surface-subtle leading-relaxed">
+          <p>
+            Spor yaralanmalarını önlemede ikincil bariyer bireysel ve yapısal koruyuculardır. <strong>EN 1078</strong> standartlı polistiren iç astarlı kasklar darbe enerjisini şekil değiştirerek emer. Futbolda <strong>tekmelik kullanımı</strong> tibia ve fibula kırığı riskini <strong>%44 ila %77</strong> oranında azaltmaktadır.
+          </p>
+          <p>
+            <strong>Koruyucu ayak bileği bandajlaması</strong> ise mekanik desteğin ötesinde cilt mekanoreseptörlerini uyararak propriyosepsiyonu (eklem pozisyon hissini) güçlendirir ve her 1000 aktivitede ortalama 30 ayak bileği burkulmasını önler. Ayrıca basketbol pota ayakları ile voleybol dikmelerinin yüksek yoğunluklu sünger üzeri PVC branda pedlerle kaplanması sert çarpma travmalarını engeller.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bölüm 4 -->
+      <div class="report-card theme-surface rounded-2xl border overflow-hidden">
+        <button type="button" onclick="toggleReportAccordion(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:opacity-95 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 font-bold text-xs flex items-center justify-center shrink-0">04</span>
+            <h3 class="font-bold text-sm sm:text-base theme-text-main">Atıl Alanların İhyası, Acil Durum Eylem Planı ve Kriz İletişimi</h3>
+          </div>
+          <i class="fa-solid fa-chevron-down theme-text-muted transition-transform duration-200"></i>
+        </button>
+        <div class="hidden px-6 pb-5 pt-2 text-xs sm:text-sm theme-text-secondary space-y-3 border-t theme-surface-subtle leading-relaxed">
+          <p>
+            Kapalı spor salonu bulunmayan okullarda bodrum katları, boş depolar veya atıl bahçe köşeleri; uygun havalandırma, LED aydınlatma ve esnek PU/PVC zemin kaplamalarıyla masa tenisi, jimnastik, güreş ve 3x3 basketbol istasyonlarına dönüştürülmelidir. Finansman süreçlerinde <strong>Gençlik ve Spor İl/İlçe Müdürlükleri</strong> ile protokoller yapılmalı ve <strong>MEB EBYS</strong> onay hiyerarşisine uygun kurumsal sponsorluklar değerlendirilmelidir.
+          </p>
+          <p>
+            Kaza anında ise <strong>Acil Durum Eylem Planı</strong> devreye alınmalı; baş/omurga travması şüphesinde kazazede hareket ettirilmeden ilk yardım ekibi ve 112 bilgilendirilmelidir. Dijital kriz iletişiminde <strong>"Tek ve Yetkili Ses"</strong> ilkesi uygulanmalı, öğrenci gizliliği (KVKK) titizlikle korunarak veli ve üst makamlara şeffaf bilgilendirme yapılmalıdır.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER -->
+  <!-- ===================================================================== -->
+  <footer class="theme-surface border-t py-8 px-4 sm:px-6 lg:px-8 text-xs theme-text-muted">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg theme-btn-primary flex items-center justify-center">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div>
+          <div class="font-bold theme-text-main">Okul Güvenliği ve Spor Alanları Çözüm Platformu</div>
+          <div class="text-[11px] theme-text-muted">TS EN 1177 • İSG Risk Yönetimi • Biyomekanik Koruma Standartları</div>
+        </div>
+      </div>
+      <div class="text-center sm:text-right text-[11px] theme-text-muted">
+        Rapor, İnfografik, Zihin Haritası, Yönetim Oyunu ve Simülasyon Laboratuvarı Entegrasyonu
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT MOTORU -->
+  <!-- ===================================================================== -->
+  <script>
+    const THEME_STORAGE_KEY = 'okul_guvenligi_tema_tercihi';
+    const themeLabels = {
+      'light': 'Aydınlık Tema',
+      'dark': 'Koyu Tema',
+      'turquoise': 'Siyah-Turkuaz Tema',
+      'dusty-pink': 'Siyah-Toz Pembe Tema'
+    };
+
+    const shadowFriendlyLines = [
+      'Gülümsemeni bozma; kuralına uygun EPDM zemin ve pedlerle her teneffüs daha güvenli!',
+      'Kırmızı şimşek kadar hızlı ol: Kaygan merdiveni ve açık kabloyu erkenden fark et.',
+      'Güç, gösterişte değil önlemde gizlidir. Tekmelik ve kask tamamsa oyun başlasın!',
+      'Her güvenli adım, öğrencilerin neşeyle koşabileceği bir okul demektir. Aferin Şef!'
+    ];
+
+    let shadowAutoInterval = null;
+    let shadowDismissedByUser = false;
+
+    function triggerPinkLightningAndShadow(forceShow = false) {
+      if (document.documentElement.getAttribute('data-theme') !== 'dusty-pink') return;
+      if (forceShow) shadowDismissedByUser = false;
+
+      // Kırmızı şimşek çakma efekti
+      const flashEl = document.getElementById('pink-lightning-overlay');
+      if (flashEl) {
+        flashEl.classList.remove('hidden', 'red-lightning-flash-active');
+        void flashEl.offsetWidth;
+        flashEl.classList.add('red-lightning-flash-active');
+        setTimeout(() => {
+          flashEl.classList.add('hidden');
+          flashEl.classList.remove('red-lightning-flash-active');
+        }, 1260);
+      }
+
+      // Gülümseyen Shadow karakterini göster ve dostane repliğini güncelle
+      if (!shadowDismissedByUser) {
+        const widget = document.getElementById('shadow-pink-widget');
+        const card = document.getElementById('shadow-pink-card');
+        const lineEl = document.getElementById('shadow-dialogue-text');
+        if (widget && card && lineEl) {
+          const line = shadowFriendlyLines[Math.floor(Math.random() * shadowFriendlyLines.length)];
+          lineEl.textContent = line;
+          widget.classList.remove('hidden');
+          card.classList.remove('shadow-cameo-anim');
+          void card.offsetWidth;
+          card.classList.add('shadow-cameo-anim');
+          clearTimeout(window._shadowHideTimeout);
+          window._shadowHideTimeout = setTimeout(() => {
+            widget.classList.add('hidden');
+          }, 5600);
+        }
+      }
+    }
+
+    function dismissShadowCameo() {
+      shadowDismissedByUser = true;
+      const widget = document.getElementById('shadow-pink-widget');
+      if (widget) widget.classList.add('hidden');
+    }
+
+    function syncPinkThemeShadowSchedule() {
+      clearInterval(shadowAutoInterval);
+      const isPink = document.documentElement.getAttribute('data-theme') === 'dusty-pink';
+      if (isPink) {
+        shadowDismissedByUser = false;
+        triggerPinkLightningAndShadow(true);
+        shadowAutoInterval = setInterval(() => {
+          triggerPinkLightningAndShadow(false);
+        }, 11000);
+      } else {
+        const widget = document.getElementById('shadow-pink-widget');
+        const flashEl = document.getElementById('pink-lightning-overlay');
+        if (widget) widget.classList.add('hidden');
+        if (flashEl) flashEl.classList.add('hidden');
+      }
+    }
+
+    function setTheme(themeName, silent = false) {
+      const validThemes = ['light', 'dark', 'turquoise', 'dusty-pink'];
+      const chosen = validThemes.includes(themeName) ? themeName : 'light';
+      document.documentElement.setAttribute('data-theme', chosen);
+      if (chosen === 'dark' || chosen === 'turquoise' || chosen === 'dusty-pink') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, chosen);
+      } catch (e) {}
+
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        if (btn.getAttribute('data-theme-btn') === chosen) {
+          btn.classList.add('active-theme');
+        } else {
+          btn.classList.remove('active-theme');
+        }
+      });
+
+      syncPinkThemeShadowSchedule();
+      drawDropScene();
+      if (!silent) {
+        showToast(`${themeLabels[chosen]} aktif edildi.`, 'info');
+      }
+    }
+
+    function initTheme() {
+      let saved = 'light';
+      try {
+        saved = localStorage.getItem(THEME_STORAGE_KEY) || 'light';
+      } catch (e) {}
+      setTheme(saved, true);
+    }
+
+    // Küresel Simülasyon Durumu
+    const simState = {
+      budget: 150000,
+      safetyScore: 72,
+      surface: 'epdm20',
+      fallHeight: 1.8,
+      isWet: false,
+      dropAnimProgress: 0,
+      isDropping: false,
+      schoolBase: 'public',
+      sport: 'football',
+      crisisStep: 0,
+      crisisScore: 0,
+      crisisHistory: []
+    };
+
+    // TS EN 1177 Zemin Veritabanı
+    const surfacesData = {
+      concrete: { name: 'Çıplak Beton / Asfalt', cfh: 0.0, thickness: 0, damping: 0.12, color: '#64748b' },
+      epdm10:   { name: '10 mm EPDM / Tartan Full', cfh: 1.0, thickness: 10, damping: 0.55, color: '#ea580c' },
+      epdm13:   { name: '13 mm Tartan Sandwich', cfh: 1.5, thickness: 13, damping: 0.68, color: '#d97706' },
+      epdm20:   { name: '20 mm Dökme EPDM / SBR', cfh: 2.0, thickness: 20, damping: 0.80, color: '#2563eb' },
+      epdm25:   { name: '25 mm Dökme EPDM', cfh: 2.5, thickness: 25, damping: 0.87, color: '#0d9488' },
+      tile40:   { name: '30+ mm Pres Kauçuk Karo', cfh: 3.2, thickness: 35, damping: 0.93, color: '#16a34a' }
+    };
+
+    // Epidemiyoloji Verileri
+    const spatialData = [
+      { id: 'yard', name: 'Okul Bahçesi (1. Sırada En Yüksek Risk)', public: 74.9, private: 67.9 },
+      { id: 'stairs', name: 'Merdivenler (2. Sırada Bina İçi Risk)', public: 65.3, private: 52.5 },
+      { id: 'class', name: 'Sınıflar (3. Sırada)', public: 59.9, private: 56.2 },
+      { id: 'corridor', name: 'Koridorlar (4. Sırada)', public: 58.6, private: 56.2 }
+    ];
+
+    const injuryTypesData = [
+      { key: 'fall', name: 'Düşme', public: 86.5, private: 80.9, p: 'p = 0,063' },
+      { key: 'impact', name: 'Çarpma', public: 76.4, private: 72.2, p: 'p = 0,178' },
+      { key: 'slip', name: 'Kayma', public: 29.3, private: 40.1, p: 'p = 0,009*' },
+      { key: 'fracture', name: 'Kırık / Çıkık', public: 24.4, private: 28.4, p: 'p = 0,188' },
+      { key: 'nosebleed', name: 'Burun Kanaması', public: 22.2, private: 21.6, p: 'p = 0,490' },
+      { key: 'cut', name: 'Kesilme', public: 11.8, private: 10.5, p: 'p = 0,387' },
+      { key: 'highfall', name: 'Yüksekten Düşme', public: 8.9, private: 8.0, p: 'p = 0,445' },
+      { key: 'head', name: 'Kafa Travması', public: 5.4, private: 1.2, p: 'p = 0,016*' },
+      { key: 'electric', name: 'Elektrik Çarpması', public: 2.0, private: 0.0, p: 'p = 0,067' }
+    ];
+
+    // Periyodik Denetim Matrisi
+    const auditItems = [
+      {
+        area: 'Okul Bahçesi ve Oyun Parkı',
+        criteria: 'Oyun ekipmanları altında TS EN 1177 belgeli kauçuk zemin (EPDM/Karo) var mı? CFH yüksekliği uygun mu?',
+        action: 'Kauçuk karo eksikleri tamamlanmalı, dökme EPDM kalınlığı ölçülmelidir.',
+        checked: true
+      },
+      {
+        area: 'Saha Zeminleri ve Çevre Bağlantıları',
+        criteria: 'Tartan / Akrilik zeminlerde kaymaya, takılmaya yol açan aşınma veya çukur var mı?',
+        action: 'Zemin dolgusu ve lokal PU tamiratı yapılmalıdır.',
+        checked: true
+      },
+      {
+        area: 'Spor Ekipmanları ve Dikmeler',
+        criteria: 'Voleybol dikmeleri, basketbol pota ayakları koruyucu sünger/PVC pedlerle kaplı mı?',
+        action: 'Pota ve dikmelere koruyucu çarpma panoları ve pedler monte edilmelidir.',
+        checked: false
+      },
+      {
+        area: 'Merdiven ve Koridorlar',
+        criteria: 'Merdiven basamaklarında kaydırmaz bantlar ve küpeşteler sağlam ve standartlara uygun mu?',
+        action: 'Kaydırmaz bantlar yenilenmeli, sivri köşe koruyucular takılmalıdır.',
+        checked: true
+      },
+      {
+        area: 'Bireysel Koruyucu Donanımlar',
+        criteria: 'Müsabaka ve antrenmanlarda kask, tekmelik, dizlik ve ağızlık kullanımı denetleniyor mu?',
+        action: 'Öğrencilere ve velilere bilgilendirme yapılmalı, tekmelik ve kask kullanımı zorunlu tutulmalıdır.',
+        checked: false
+      },
+      {
+        area: 'Acil Durum ve İlkyardım Tesisatı',
+        criteria: 'Revirde/Spor salonunda ilk yardım çantası eksiksiz mi? Görevli personel hazır mı?',
+        action: 'İlk yardım malzemeleri ikmal edilmeli, öğretmenlere ilk yardım yenileme eğitimi verilmelidir.',
+        checked: true
+      }
+    ];
+
+    // Kriz Yönetimi Senaryosu
+    const crisisStepsData = [
+      {
+        title: 'Aşama 1: Olay Anı ve İlk Müdahale',
+        situation: 'Basketbol turnuvası sırasında iki öğrenci çarpıştı; bir öğrenci başını zemine çarparak yerde hareketsiz kaldı. Yanında beden eğitimi öğretmeni ve ilk yardım sertifikalı görevli bulunuyor.',
+        options: [
+          {
+            text: 'Öğrenciyi vakit kaybetmeden kucaklayıp öğretmenler odasındaki kanepeye taşımak.',
+            correct: false,
+            feedback: 'Hatalı! Baş/omurga travması şüphesinde kazazede kesinlikle hareket ettirilmemelidir.'
+          },
+          {
+            text: 'Olay yeri güvenliğini sağlamak, ilk yardım eğitimi almış personelle kazazedeyi hareket ettirmeden değerlendirmek ve revire/112’ye haber vermek.',
+            correct: true,
+            feedback: 'Doğru protokol! Kazazede hareket ettirilmeden stabilize edildi ve profesyonel sağlık ekibi çağrıldı.'
+          },
+          {
+            text: 'Öğrenciye su içirip ayağa kalkmasını söyleyerek maça devam etmek.',
+            correct: false,
+            feedback: 'Kritik hata! Bilinç veya kafa travması değerlendirmesi yapılmadan sıvı verilmez ve aktivite sürdürülmez.'
+          }
+        ]
+      },
+      {
+        title: 'Aşama 2: İdari Kayıt ve Resmi Bildirim',
+        situation: '112 Acil Sağlık ekipleri öğrenciyi hastaneye sevk etti. Okul yönetimi olarak yasal ve idari prosedürde ilk hangi adımı tamamlamalısınız?',
+        options: [
+          {
+            text: 'Olayın unutulmasını beklemek, veli sormadıkça yazılı kayıt tutmamak.',
+            correct: false,
+            feedback: 'Hukuki ihmal! Kayıt altına alınmayan okul kazaları idari ve hukuki sorumluluk doğurur.'
+          },
+          {
+            text: '"Okul Kazası / İş Kazası Tutanağı" düzenleyerek kaza nedeni, saati, mekânı ve yaralanma derecesini kaydetmek; veliye şeffaf bilgi verip İlçe MEM’e yasal sürede bildirmek.',
+            correct: true,
+            feedback: 'Tam uyum! Resmi tutanak, veli bilgilendirmesi ve üst makam bildirimi eksiksiz tamamlandı.'
+          }
+        ]
+      },
+      {
+        title: 'Aşama 3: Dijital Medya ve İtibar Krizi Yönetimi',
+        situation: 'Tribündeki bir izleyicinin çektiği görüntü yerel sosyal medya hesaplarında "Okulda ihmal, öğrenci yaralandı!" başlığıyla paylaşılmaya başlandı. Antrenörler kendi hesaplarından yorum yazmak istiyor.',
+        options: [
+          {
+            text: 'Tek ve Yetkili Ses ilkesini uygulamak: Öğretmen/antrenörlerin kişisel paylaşımlarını durdurmak, okul müdürü/kriz sözcüsü ağzından öğrenci gizliliğini koruyarak şeffaf açıklama yapmak.',
+            correct: true,
+            feedback: 'Mükemmel kriz yönetimi! Kişisel veriler korundu, bilgi kirliliği önlendi ve kurumsal sorumluluk gösterildi.'
+          },
+          {
+            text: 'Öğrencinin revirdeki fotoğrafını paylaşarak "Durumu iyi, abartmayın" şeklinde savunmacı bir paylaşım yapmak.',
+            correct: false,
+            feedback: 'İhlal! Kazaya uğrayan öğrencinin görsel ve kişisel verileri dijital mecralarda kesinlikle paylaşılamaz.'
+          }
+        ]
+      },
+      {
+        title: 'Aşama 4: Kaza Sonrası Düzeltici / Önleyici Faaliyet (DÖF)',
+        situation: 'Öğrencinin sağlık durumu iyiye gidiyor. Benzer bir kazanın tekrarlanmaması için İSG Kurulu gündemine hangi kalıcı çözümü alırsınız?',
+        options: [
+          {
+            text: 'Pota ayaklarına sünger üzeri PVC branda koruma pedleri monte etmek, saha çevresi EPDM kalınlığını TS EN 1177’ye göre denetlemek ve ağızlık/bandaj kontrolünü zorunlu kılmak.',
+            correct: true,
+            feedback: 'Sürdürülebilir güvenlik! Fiziki koruyucular ve periyodik denetim matrisi devreye alındı.'
+          },
+          {
+            text: 'Okulda tüm spor müsabakalarını ve beden eğitimi derslerini yıl sonuna kadar iptal etmek.',
+            correct: false,
+            feedback: 'Yanlış yaklaşım! Amaç fiziksel aktiviteyi yasaklamak değil, bilimsel standartlarla güvenli hale getirmektir.'
+          }
+        ]
+      }
+    ];
+
+    // Zihin Haritası Veri Yapısı
+    const mindmapBranches = [
+      {
+        id: 'mm-1',
+        title: '1. Kaza Epidemiyolojisi & Risk Haritası',
+        icon: 'fa-chart-pie',
+        accentClass: 'text-rose-400',
+        expanded: true,
+        nodes: [
+          'En Riskli Mekan: Okul Bahçesi (%74,9)',
+          'Bina İçi 1. Risk: Merdivenler (%65,3)',
+          'Bireysel Davranış Kaynaklı Kazalar (%79,2)',
+          'En Sık Kaza Türü: Düşme (%86,5) ve Çarpma (%76,4)',
+          'Fiziki Önlemlerle Kafa Travmasında %78 Düşüş (p=0,016)'
+        ]
+      },
+      {
+        id: 'mm-2',
+        title: '2. TS EN 1177 Zemin Standartları',
+        icon: 'fa-layer-group',
+        accentClass: 'text-blue-400',
+        expanded: true,
+        nodes: [
+          'Kritik Düşme Yüksekliği (CFH) Hesaplaması',
+          'Darbe İvmesi Sınırı: Gmax ≤ 200g',
+          'Baş Yaralanması Kriteri: HIC ≤ 1000 Eşiği',
+          '10-13 mm Tartan/EPDM (1.0m - 1.5m CFH)',
+          '20-30+ mm Dökme EPDM / Kauçuk Karo (2.0m - 3.2m CFH)'
+        ]
+      },
+      {
+        id: 'mm-3',
+        title: '3. Biyomekanik Koruyucu Donanım',
+        icon: 'fa-shield-virus',
+        accentClass: 'text-amber-400',
+        expanded: true,
+        nodes: [
+          'EN 1078 Polistiren İç Astarlı Kask Kullanımı',
+          'Tekmelik ile Tibia Kırıklarında %44-%77 Azalma',
+          'Koruyucu Bandaj ile Propriyosepsiyon Artışı',
+          'Ağızlık ile Orofasiyal Travmada 1,9 Kat Koruma',
+          'Pota & Direklerde Sünger Üzeri PVC Çarpma Pedleri'
+        ]
+      },
+      {
+        id: 'mm-4',
+        title: '4. Atıl Alan İhyası & Yönetişim',
+        icon: 'fa-recycle',
+        accentClass: 'text-emerald-400',
+        expanded: false,
+        nodes: [
+          'Bodrum/Depo → Masa Tenisi, Jimnastik & Minder Sporları',
+          'Atıl Bahçe Köşesi → EPDM Kaplı 3x3 Basketbol',
+          'Gençlik ve Spor Müd. & Üniversite Protokolleri',
+          'MEB EBYS Hiyerarşisine Uygun Sponsorluk & Fonlama'
+        ]
+      },
+      {
+        id: 'mm-5',
+        title: '5. Acil Durum & Kriz İletişimi',
+        icon: 'fa-kit-medical',
+        accentClass: 'text-indigo-400',
+        expanded: false,
+        nodes: [
+          'Baş/Omurga Travmasında Kazazedeyi Hareket Ettirmeme',
+          '112 Acil Sağlık & Revir Müdahale Zinciri',
+          'Okul Kazası Tutanağı ve İlçe MEM Resmi Bildirimi',
+          'Dijital Krizde "Tek Yetkili Ses" ve Öğrenci Gizliliği (KVKK)'
+        ]
+      },
+      {
+        id: 'mm-6',
+        title: '6. Periyodik Denetim & DÖF Matrisi',
+        icon: 'fa-clipboard-check',
+        accentClass: 'text-teal-400',
+        expanded: false,
+        nodes: [
+          'Aylık Saha Zemini Çökme & Aşınma Kontrolü',
+          'Merdiven Kaydırmaz Bant & Küpeşte Denetimi',
+          'Nöbetçi Öğretmen Aktif Gözetim Planlaması',
+          'Kaza Sonrası Düzeltici / Önleyici Faaliyet (DÖF)'
+        ]
+      }
+    ];
+
+    // Yardımcı UI Fonksiyonları
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function openImageModal(src, title, desc) {
+      const modal = document.getElementById('image-modal');
+      const imgEl = document.getElementById('modal-image-src');
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = 'https://placehold.co/900x600/0f172a/38bdf8?text=' + encodeURIComponent(title);
+      };
+      imgEl.src = src;
+      imgEl.alt = title;
+      document.getElementById('modal-image-title').textContent = title;
+      document.getElementById('modal-image-desc').textContent = desc;
+      modal.classList.remove('hidden');
+    }
+
+    function closeImageModal() {
+      document.getElementById('image-modal').classList.add('hidden');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'theme-surface theme-text-main border',
+        success: 'bg-emerald-700 text-white border-emerald-500',
+        warning: 'bg-amber-600 text-white border-amber-400',
+        danger: 'bg-rose-700 text-white border-rose-500'
+      };
+      toast.className = `${colors[type]} px-4 py-3 rounded-xl shadow-xl text-xs font-semibold pointer-events-auto transition-all duration-300`;
+      toast.innerHTML = `<div class="flex items-center gap-2"><i class="fa-solid fa-circle-info"></i><span>${message}</span></div>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function updateHeaderMetrics() {
+      const scoreEl = document.getElementById('header-safety-score');
+      const budgetEl = document.getElementById('header-budget');
+      scoreEl.textContent = `%${simState.safetyScore}`;
+      budgetEl.textContent = `${simState.budget.toLocaleString('tr-TR')} ₺`;
+      if (simState.budget < 0) {
+        budgetEl.classList.add('text-rose-500');
+      } else {
+        budgetEl.classList.remove('text-rose-500');
+      }
+    }
+
+    // Sekme Değiştirme (Simülasyon)
+    function switchSimTab(tabId) {
+      document.querySelectorAll('.sim-tab-panel').forEach(p => {
+        p.classList.add('hidden');
+        p.classList.remove('grid');
+      });
+      const targetPanel = document.getElementById(tabId);
+      if (tabId === 'tab-epi' || tabId === 'tab-audit') {
+        targetPanel.classList.remove('hidden');
+        targetPanel.classList.add('grid');
+      } else {
+        targetPanel.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.sim-tab-btn').forEach(btn => {
+        btn.classList.remove('sim-tab-active');
+        btn.classList.add('theme-surface', 'theme-text-secondary');
+      });
+      const activeBtn = document.getElementById('btn-' + tabId);
+      activeBtn.classList.add('sim-tab-active');
+      activeBtn.classList.remove('theme-surface', 'theme-text-secondary');
+
+      if (tabId === 'tab-tsen') {
+        resizeDropCanvas();
+        drawDropScene();
+      }
+    }
+
+    // =========================================================================
+    // MODÜL 1: TS EN 1177 FİZİK & CANVAS
+    // =========================================================================
+    function selectSurface(surfaceKey) {
+      simState.surface = surfaceKey;
+      document.querySelectorAll('.surface-btn').forEach(btn => {
+        if (btn.dataset.surface === surfaceKey) {
+          btn.classList.remove('border', 'theme-surface');
+          btn.classList.add('border-2', 'border-blue-500', 'theme-accent-soft');
+        } else {
+          btn.classList.remove('border-2', 'border-blue-500', 'theme-accent-soft');
+          btn.classList.add('border', 'theme-surface');
+        }
+      });
+      updatePhysicsSim();
+    }
+
+    function calculateImpactMetrics() {
+      const h = simState.fallHeight;
+      const surf = surfacesData[simState.surface];
+      const wetFactor = simState.isWet ? 1.12 : 1.0;
+
+      const ratio = surf.cfh > 0 ? (h / surf.cfh) : (h * 4.5);
+      let gmax = Math.round((135 * Math.pow(ratio, 1.35) * (1.15 - surf.damping * 0.45)) * wetFactor);
+      if (surf.cfh === 0) gmax = Math.round(480 + h * 140);
+      gmax = Math.max(45, Math.min(950, gmax));
+
+      let hic = Math.round((620 * Math.pow(ratio, 1.65) * (1.15 - surf.damping * 0.45)) * wetFactor);
+      if (surf.cfh === 0) hic = Math.round(1450 + h * 550);
+      hic = Math.max(120, Math.min(2800, hic));
+
+      const isCompliant = (surf.cfh > 0 && h <= surf.cfh && gmax <= 200 && hic <= 1000);
+      return { gmax, hic, isCompliant, surf };
+    }
+
+    function updatePhysicsSim() {
+      simState.fallHeight = parseFloat(document.getElementById('fall-height-slider').value);
+      simState.isWet = document.getElementById('wet-surface-toggle').checked;
+      document.getElementById('fall-height-val').textContent = `${simState.fallHeight.toFixed(2)} m`;
+
+      const { gmax, hic, isCompliant, surf } = calculateImpactMetrics();
+      document.getElementById('canvas-cfh-badge').textContent = surf.cfh > 0 ? `${surf.cfh.toFixed(2)} m` : '0.00 m (Standart Dışı)';
+
+      const gmaxEl = document.getElementById('gmax-value');
+      const gmaxBadge = document.getElementById('gmax-badge');
+      const gmaxBar = document.getElementById('gmax-bar');
+      gmaxEl.textContent = `${gmax}g`;
+      gmaxBar.style.width = `${Math.min(100, (gmax / 500) * 100)}%`;
+
+      if (gmax <= 200) {
+        gmaxEl.className = 'text-3xl font-extrabold text-emerald-500';
+        gmaxBadge.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400';
+        gmaxBadge.textContent = 'Güvenli';
+        gmaxBar.className = 'bg-emerald-500 h-full rounded-full transition-all duration-300';
+      } else if (gmax <= 400) {
+        gmaxEl.className = 'text-3xl font-extrabold text-amber-500';
+        gmaxBadge.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400';
+        gmaxBadge.textContent = 'Sınır Üstü';
+        gmaxBar.className = 'bg-amber-500 h-full rounded-full transition-all duration-300';
+      } else {
+        gmaxEl.className = 'text-3xl font-extrabold text-rose-500';
+        gmaxBadge.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400';
+        gmaxBadge.textContent = 'Kritik Darbe';
+        gmaxBar.className = 'bg-rose-600 h-full rounded-full transition-all duration-300';
+      }
+
+      const hicEl = document.getElementById('hic-value');
+      const hicBadge = document.getElementById('hic-badge');
+      const hicBar = document.getElementById('hic-bar');
+      hicEl.textContent = `${hic}`;
+      hicBar.style.width = `${Math.min(100, (hic / 1500) * 100)}%`;
+
+      if (hic <= 1000) {
+        hicEl.className = 'text-3xl font-extrabold text-emerald-500';
+        hicBadge.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400';
+        hicBadge.textContent = 'TS EN 1177 Uygun';
+        hicBar.className = 'bg-emerald-500 h-full rounded-full transition-all duration-300';
+      } else {
+        hicEl.className = 'text-3xl font-extrabold text-rose-500';
+        hicBadge.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400';
+        hicBadge.textContent = 'HIC Limiti Aşıldı';
+        hicBar.className = 'bg-rose-600 h-full rounded-full transition-all duration-300';
+      }
+
+      const verdictBox = document.getElementById('tsen-verdict-box');
+      if (isCompliant) {
+        verdictBox.className = 'p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 theme-text-main text-xs leading-relaxed';
+        verdictBox.innerHTML = `<div class="font-bold text-emerald-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-circle-check"></i> TS EN 1177 Standart Onayı</div><span>Seçilen ${surf.name} zemin (~${surf.cfh.toFixed(1)}m CFH), ${simState.fallHeight.toFixed(2)}m düşme yüksekliğinde güvenli sınırlar içindedir.</span>`;
+      } else {
+        verdictBox.className = 'p-4 rounded-2xl bg-rose-500/15 border border-rose-500/35 theme-text-main text-xs leading-relaxed';
+        verdictBox.innerHTML = `<div class="font-bold text-rose-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-triangle-exclamation"></i> Güvenlik Uyarısı</div><span>${simState.fallHeight.toFixed(2)}m düşme yüksekliği için ${surf.name} yetersizdir! Daha kalın EPDM/kauçuk karo kullanın veya ekipman yüksekliğini azaltın.</span>`;
+      }
+
+      drawDropScene();
+    }
+
+    function triggerDropTest() {
+      if (simState.isDropping) return;
+      simState.isDropping = true;
+      simState.dropAnimProgress = 0;
+
+      const startTime = performance.now();
+      const duration = 650;
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / duration);
+        simState.dropAnimProgress = t * t;
+        drawDropScene();
+
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          simState.isDropping = false;
+          const { gmax, hic, isCompliant } = calculateImpactMetrics();
+          showToast(
+            isCompliant
+              ? `Test tamamlandı: Gmax=${gmax}g, HIC=${hic} — TS EN 1177 sınırları içinde.`
+              : `Test uyarısı: Gmax=${gmax}g, HIC=${hic} — Kritik eşik aşıldı!`,
+            isCompliant ? 'success' : 'danger'
+          );
+          setTimeout(() => {
+            simState.dropAnimProgress = 0;
+            drawDropScene();
+          }, 900);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function resizeDropCanvas() {
+      const canvas = document.getElementById('drop-canvas');
+      if (!canvas || !canvas.parentElement) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+      }
+    }
+
+    function drawDropScene() {
+      const canvas = document.getElementById('drop-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      if (w === 0 || h === 0) return;
+
+      const computedStyles = getComputedStyle(document.documentElement);
+      const gridColor = computedStyles.getPropertyValue('--canvas-grid').trim() || 'rgba(148, 163, 184, 0.14)';
+
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 28) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = 0; y < h; y += 28) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      const surf = surfacesData[simState.surface];
+      const surfaceThicknessPx = Math.max(8, Math.min(34, surf.thickness * 0.9));
+      const groundTopY = h - 36 - surfaceThicknessPx;
+
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(0, h - 36, w, 36);
+
+      ctx.fillStyle = surf.color;
+      ctx.fillRect(0, groundTopY, w, surfaceThicknessPx);
+
+      if (simState.isWet) {
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+        ctx.fillRect(0, groundTopY, w, 4);
+      }
+
+      const maxVisualHeight = groundTopY - 50;
+      const normalizedHeight = (simState.fallHeight - 0.5) / 3.0;
+      const startY = groundTopY - 30 - normalizedHeight * Math.max(60, maxVisualHeight - 30);
+
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = 'rgba(248, 250, 252, 0.35)';
+      ctx.beginPath();
+      ctx.moveTo(36, startY);
+      ctx.lineTo(w - 30, startY);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillText(`${simState.fallHeight.toFixed(1)}m`, 8, startY + 4);
+
+      const headRadius = 18;
+      const endY = groundTopY - headRadius;
+      const currentY = startY + (endY - startY) * simState.dropAnimProgress;
+      const centerX = w * 0.56;
+
+      ctx.beginPath();
+      ctx.arc(centerX, currentY, headRadius, 0, Math.PI * 2);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#38bdf8';
+      ctx.stroke();
+
+      if (simState.dropAnimProgress > 0.95) {
+        const { isCompliant } = calculateImpactMetrics();
+        ctx.beginPath();
+        ctx.arc(centerX, groundTopY, 26, 0, Math.PI * 2);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = isCompliant ? '#10b981' : '#f43f5e';
+        ctx.stroke();
+      }
+    }
+
+    // =========================================================================
+    // MODÜL 2: EPİDEMİYOLOJİ & BÜTÇE SİMÜLATÖRÜ
+    // =========================================================================
+    function setSchoolBaseline(type) {
+      simState.schoolBase = type;
+      const pubBtn = document.getElementById('btn-base-public');
+      const priBtn = document.getElementById('btn-base-private');
+      if (type === 'public') {
+        pubBtn.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-bold theme-btn-primary transition';
+        priBtn.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-bold theme-surface theme-text-secondary border transition';
+      } else {
+        priBtn.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-bold theme-btn-primary transition';
+        pubBtn.className = 'flex-1 py-2 px-3 rounded-lg text-xs font-bold theme-surface theme-text-secondary border transition';
+      }
+      recalculateEpidemiology();
+    }
+
+    function recalculateEpidemiology() {
+      const yardChecked = document.getElementById('int-yard').checked;
+      const stairsChecked = document.getElementById('int-stairs').checked;
+      const indoorChecked = document.getElementById('int-indoor').checked;
+      const behaviorChecked = document.getElementById('int-behavior').checked;
+
+      let spent = 0;
+      if (yardChecked) spent += 45000;
+      if (stairsChecked) spent += 20000;
+      if (indoorChecked) spent += 15000;
+      if (behaviorChecked) spent += 5000;
+
+      simState.budget = 150000 - spent;
+
+      let score = 72;
+      if (yardChecked) score += 10;
+      if (stairsChecked) score += 6;
+      if (indoorChecked) score += 5;
+      if (behaviorChecked) score += 6;
+      simState.safetyScore = Math.min(99, score);
+      updateHeaderMetrics();
+
+      const spatialContainer = document.getElementById('spatial-bars-container');
+      spatialContainer.innerHTML = '';
+
+      spatialData.forEach(item => {
+        const baseVal = simState.schoolBase === 'public' ? item.public : item.private;
+        let factor = 1.0;
+        if (item.id === 'yard' && yardChecked) factor *= 0.42;
+        if (item.id === 'stairs' && stairsChecked) factor *= 0.48;
+        if ((item.id === 'class' || item.id === 'corridor') && indoorChecked) factor *= 0.55;
+        if (behaviorChecked) factor *= 0.78;
+
+        const simVal = Math.max(4.0, (baseVal * factor)).toFixed(1);
+        const barWidth = Math.min(100, parseFloat(simVal));
+
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div class="flex justify-between items-center text-xs font-bold mb-1 gap-2">
+            <span class="theme-text-main">${item.name}</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="theme-text-muted line-through">%${baseVal.toFixed(1)}</span>
+              <span class="theme-accent-soft border px-2 py-0.5 rounded-md">%${simVal}</span>
+            </div>
+          </div>
+          <div class="w-full theme-surface-alt h-2.5 rounded-full overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-300" style="width: ${barWidth}%; background-color: var(--accent-primary);"></div>
+          </div>
+        `;
+        spatialContainer.appendChild(row);
+      });
+
+      const tbody = document.getElementById('injury-table-body');
+      tbody.innerHTML = '';
+
+      injuryTypesData.forEach(inj => {
+        const baseVal = simState.schoolBase === 'public' ? inj.public : inj.private;
+        let factor = 1.0;
+        if (inj.key === 'head' && yardChecked) factor *= 0.25;
+        if (inj.key === 'fall' && (yardChecked || stairsChecked)) factor *= 0.55;
+        if (inj.key === 'slip' && (stairsChecked || yardChecked)) factor *= 0.50;
+        if ((inj.key === 'impact' || inj.key === 'cut') && indoorChecked) factor *= 0.58;
+        if (behaviorChecked) factor *= 0.75;
+
+        const simVal = Math.max(0.2, (baseVal * factor)).toFixed(1);
+        const isSig = inj.p.includes('*');
+
+        const tr = document.createElement('tr');
+        tr.className = isSig ? 'bg-emerald-500/10 font-semibold' : '';
+        tr.innerHTML = `
+          <td class="py-2.5 px-2 theme-text-main">${inj.name}</td>
+          <td class="py-2.5 px-2 theme-text-secondary">%${inj.public.toFixed(1)}</td>
+          <td class="py-2.5 px-2 theme-text-secondary">%${inj.private.toFixed(1)}</td>
+          <td class="py-2.5 px-2 font-bold text-emerald-400">%${simVal}</td>
+          <td class="py-2.5 px-2 ${isSig ? 'text-emerald-400 font-bold' : 'theme-text-muted'}">${inj.p}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // =========================================================================
+    // MODÜL 3: BİYOMEKANİK KORUMA
+    // =========================================================================
+    function selectSport(sportKey) {
+      simState.sport = sportKey;
+      document.querySelectorAll('.sport-btn').forEach(btn => {
+        if (btn.id === 'sport-' + sportKey) {
+          btn.className = 'sport-btn p-3 rounded-xl border-2 border-blue-500 theme-accent-soft font-bold text-xs flex flex-col items-center gap-1.5 transition';
+        } else {
+          btn.className = 'sport-btn p-3 rounded-xl border theme-surface theme-text-secondary font-bold text-xs flex flex-col items-center gap-1.5 transition';
+        }
+      });
+
+      if (sportKey === 'cycling') {
+        document.getElementById('eq-helmet').checked = true;
+      } else if (sportKey === 'football') {
+        document.getElementById('eq-shinguard').checked = true;
+        document.getElementById('eq-taping').checked = true;
+      }
+      updateBiomechanics();
+    }
+
+    function updateBiomechanics() {
+      const shin = document.getElementById('eq-shinguard').checked;
+      const taping = document.getElementById('eq-taping').checked;
+      const mouth = document.getElementById('eq-mouthguard').checked;
+      const knee = document.getElementById('eq-kneepad').checked;
+      const helmet = document.getElementById('eq-helmet').checked;
+
+      let protection = 15;
+      if (shin) protection += 22;
+      if (taping) protection += 18;
+      if (mouth) protection += 12;
+      if (knee) protection += 14;
+      if (helmet) protection += 20;
+      protection = Math.min(96, protection);
+
+      document.getElementById('bio-protection-score').textContent = `%${protection}`;
+      document.getElementById('bio-sprain-saved').textContent = taping ? '30 Vaka' : '0 Vaka';
+      document.getElementById('bio-tibia-saved').textContent = shin ? '%44 - %77' : 'Risk Açık';
+
+      const notes = [];
+      if (shin) notes.push('Tekmelik tibia/fibula darbe yükünü dağıtır (%44-%77 azalma).');
+      if (taping) notes.push('Koruyucu bandaj propriyosepsiyonu güçlendirir (1000 aktivitede ~30 burkulma önlenir).');
+      if (mouth) notes.push('Ağızlık orofasiyal ve diş travmalarını 1,6-1,9 kat azaltır.');
+      if (knee) notes.push('Dizlik ve direk pedleri eklem ve çarpma hasarını sınırlar.');
+      if (helmet) notes.push('EN 1078 kask darbe enerjisini sönümleyerek kafa travmasını önler.');
+
+      document.getElementById('bio-mechanism-desc').textContent =
+        notes.length > 0 ? notes.join(' ') : 'Hiçbir koruyucu ekipman seçilmedi; yaralanma riski yüksek seviyededir.';
+    }
+
+    // =========================================================================
+    // MODÜL 4: PERİYODİK DENETİM & ATIL ALAN İHYASI
+    // =========================================================================
+    function renderAuditMatrix() {
+      const container = document.getElementById('audit-matrix-list');
+      container.innerHTML = '';
+      let checkedCount = 0;
+
+      auditItems.forEach((item, idx) => {
+        if (item.checked) checkedCount++;
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-xl border transition ${item.checked ? 'theme-surface-subtle border-emerald-500/40' : 'theme-surface-subtle border-amber-500/40'}`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleAuditItem(${idx})" class="mt-1 w-4 h-4 accent-blue-600 cursor-pointer" />
+              <div>
+                <div class="text-xs sm:text-sm font-bold theme-text-main">${item.area}</div>
+                <p class="text-xs theme-text-secondary mt-1">${item.criteria}</p>
+                <p class="text-[11px] font-semibold mt-1.5 ${item.checked ? 'text-emerald-400' : 'text-amber-400'}">
+                  <i class="fa-solid ${item.checked ? 'fa-check-circle' : 'fa-wrench'} mr-1"></i> ${item.action}
+                </p>
+              </div>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${item.checked ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}">
+              ${item.checked ? 'Uygun' : 'Eksik / DÖF'}
+            </span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      document.getElementById('audit-progress-text').textContent = `${checkedCount} / ${auditItems.length}`;
+    }
+
+    function toggleAuditItem(idx) {
+      auditItems[idx].checked = !auditItems[idx].checked;
+      renderAuditMatrix();
+      showToast(
+        auditItems[idx].checked ? `"${auditItems[idx].area}" uygun olarak işaretlendi.` : `"${auditItems[idx].area}" DÖF listesine alındı.`,
+        auditItems[idx].checked ? 'success' : 'warning'
+      );
+    }
+
+    function updateIdleSpaceSim() {
+      const space = document.getElementById('idle-space-select').value;
+      const funding = document.getElementById('funding-model-select').value;
+
+      const techEl = document.getElementById('idle-tech-spec');
+      const capEl = document.getElementById('idle-capacity-gain');
+      const govEl = document.getElementById('idle-governance-note');
+
+      if (space === 'basement') {
+        techEl.textContent = 'Mekanik Havalandırma + LED + Esnek PU/PVC';
+        capEl.textContent = '+45 Öğrenci / Ders Saati';
+      } else if (space === 'yard_corner') {
+        techEl.textContent = '20+ mm Dökme EPDM + Çarpma Pedli Pota';
+        capEl.textContent = '+30 Öğrenci / Teneffüs & Ders';
+      } else {
+        techEl.textContent = 'Duvar Çarpma Pedleri + Kaymaz Zemin';
+        capEl.textContent = '+25 Öğrenci / Aktif Mola';
+      }
+
+      if (funding === 'protocol') {
+        govEl.textContent = 'Gençlik ve Spor İl/İlçe Müd. ve üniversite iş birliği protokolleri sayesinde antrenör ve ekipman paylaşımı ile kamu bütçe yükü %70 azalır.';
+      } else if (funding === 'sponsor') {
+        govEl.textContent = 'MEB EBYS onay hiyerarşisine uygun şeffaf kurumsal sponsorluk ve kitle fonlaması ile zemin ve donanım maliyetleri karşılanır.';
+      } else {
+        govEl.textContent = 'Yalnızca kısıtlı okul genel bütçesine dayanıldığında dönüşüm aşamalı yapılmalı ve öncelik yüksek riskli noktalara verilmelidir.';
+      }
+    }
+
+    // =========================================================================
+    // MODÜL 5: KRİZ YÖNETİMİ KARAR AĞACI
+    // =========================================================================
+    function renderCrisisStage() {
+      const container = document.getElementById('crisis-stage-container');
+
+      for (let i = 1; i <= 4; i++) {
+        const dot = document.getElementById(`crisis-step-${i}-dot`);
+        if (i - 1 < simState.crisisStep) {
+          dot.className = 'h-2.5 flex-1 rounded-full bg-emerald-500';
+        } else if (i - 1 === simState.crisisStep) {
+          dot.className = 'h-2.5 flex-1 rounded-full bg-blue-600';
+        } else {
+          dot.className = 'h-2.5 flex-1 rounded-full theme-surface-alt';
+        }
+      }
+
+      if (simState.crisisStep >= crisisStepsData.length) {
+        const pct = Math.round((simState.crisisScore / crisisStepsData.length) * 100);
+        container.innerHTML = `
+          <div class="text-center space-y-4 py-4">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mx-auto">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <h4 class="text-xl font-extrabold theme-text-main">Kriz Yönetimi Simülasyonu Tamamlandı</h4>
+            <p class="text-xs sm:text-sm theme-text-secondary max-w-xl mx-auto">
+              4 aşamalı acil durum ve dijital kriz iletişim senaryosunda başarı oranınız: <strong class="text-emerald-400">%${pct} (${simState.crisisScore} / ${crisisStepsData.length} Doğru Karar)</strong>.
+            </p>
+            <div class="text-left max-w-2xl mx-auto space-y-2 pt-2">
+              ${simState.crisisHistory.map(h => `
+                <div class="p-3 rounded-xl border text-xs ${h.correct ? 'bg-emerald-500/15 border-emerald-500/40 theme-text-main' : 'bg-rose-500/15 border-rose-500/40 theme-text-main'}">
+                  <strong>${h.stepTitle}:</strong> ${h.feedback}
+                </div>
+              `).join('')}
+            </div>
+            <button type="button" onclick="resetCrisisSim()" class="px-5 py-2.5 rounded-xl theme-btn-primary text-xs font-bold transition">
+              Senaryoyu Tekrar Çöz
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const step = crisisStepsData[simState.crisisStep];
+      container.innerHTML = `
+        <div class="space-y-2">
+          <div class="text-xs font-bold uppercase theme-accent-text">${step.title}</div>
+          <p class="text-sm font-semibold theme-text-main leading-relaxed">${step.situation}</p>
+        </div>
+        <div class="space-y-3 pt-2">
+          ${step.options.map((opt, idx) => `
+            <button type="button" onclick="chooseCrisisOption(${idx})" class="w-full text-left p-4 rounded-xl theme-surface hover:opacity-95 border text-xs sm:text-sm font-medium theme-text-main transition flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full theme-surface-alt border theme-text-main font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+              <span>${opt.text}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function chooseCrisisOption(optIdx) {
+      const step = crisisStepsData[simState.crisisStep];
+      const chosen = step.options[optIdx];
+      if (chosen.correct) {
+        simState.crisisScore++;
+        showToast(chosen.feedback, 'success');
+      } else {
+        showToast(chosen.feedback, 'danger');
+      }
+      simState.crisisHistory.push({
+        stepTitle: step.title,
+        correct: chosen.correct,
+        feedback: chosen.feedback
+      });
+      simState.crisisStep++;
+      renderCrisisStage();
+    }
+
+    function resetCrisisSim() {
+      simState.crisisStep = 0;
+      simState.crisisScore = 0;
+      simState.crisisHistory = [];
+      renderCrisisStage();
+    }
+
+    // =========================================================================
+    // ZİHİN HARİTASI (MIND MAP)
+    // =========================================================================
+    function renderMindmap() {
+      const grid = document.getElementById('mindmap-grid');
+      grid.innerHTML = '';
+
+      mindmapBranches.forEach((branch, idx) => {
+        const card = document.createElement('div');
+        card.className = 'mindmap-node rounded-2xl border theme-surface-subtle p-5 flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <button type="button" onclick="toggleMindmapBranch(${idx})" class="w-full flex items-center justify-between gap-2 text-left">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl theme-surface border flex items-center justify-center shadow-sm ${branch.accentClass}">
+                  <i class="fa-solid ${branch.icon}"></i>
+                </div>
+                <h4 class="font-bold text-sm theme-text-main">${branch.title}</h4>
+              </div>
+              <i class="fa-solid fa-chevron-down text-xs theme-text-muted transition-transform duration-200 ${branch.expanded ? 'rotate-180' : ''}"></i>
+            </button>
+
+            <ul class="${branch.expanded ? 'mt-4 space-y-2' : 'hidden'}">
+              ${branch.nodes.map(n => `
+                <li class="flex items-start gap-2 text-xs theme-text-secondary theme-surface px-3 py-2 rounded-xl border">
+                  <i class="fa-solid fa-circle-dot text-[9px] mt-1 ${branch.accentClass}"></i>
+                  <span>${n}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleMindmapBranch(idx) {
+      mindmapBranches[idx].expanded = !mindmapBranches[idx].expanded;
+      renderMindmap();
+    }
+
+    function expandAllMindmap() {
+      mindmapBranches.forEach(b => b.expanded = true);
+      renderMindmap();
+    }
+
+    function collapseAllMindmap() {
+      mindmapBranches.forEach(b => b.expanded = false);
+      renderMindmap();
+    }
+
+    // =========================================================================
+    // TEKNİK RAPOR AKORDİYON & ARAMA
+    // =========================================================================
+    function toggleReportAccordion(btn) {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector('.fa-chevron-down');
+      content.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    function filterReportSections() {
+      const q = document.getElementById('report-search').value.toLowerCase().trim();
+      document.querySelectorAll('.report-card').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const match = !q || text.includes(q);
+        card.classList.toggle('hidden', !match);
+        if (q && match) {
+          card.querySelector('.fa-chevron-down').parentElement.nextElementSibling.classList.remove('hidden');
+        }
+      });
+    }
+
+    // =========================================================================
+    // OKUL GÜVENLİĞİ ŞEFİ OYUN MOTORU + 😝 & BRAVO! KUTLAMASI
+    // =========================================================================
+    let gameAudioEnabled = true;
+    let gameSynth = null;
+
+    function initGameAudio() {
+      if (!gameSynth && window.Tone) {
+        gameSynth = new Tone.PolySynth(Tone.Synth).toDestination();
+        gameSynth.volume.value = -8;
+      }
+    }
+
+    function playGameSound(type) {
+      if (!gameAudioEnabled) return;
+      try {
+        initGameAudio();
+        if (window.Tone && Tone.context.state !== 'running') {
+          Tone.start();
+        }
+        if (!gameSynth) return;
+        if (type === 'alert') {
+          gameSynth.triggerAttackRelease(['A4', 'E5'], '16n');
+        } else if (type === 'success') {
+          gameSynth.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '8n');
+        } else if (type === 'error') {
+          gameSynth.triggerAttackRelease(['C3', 'F#2'], '4n');
+        } else if (type === 'upgrade') {
+          gameSynth.triggerAttackRelease(['D5', 'F#5', 'A5'], '8n');
+        }
+      } catch (e) {}
+    }
+
+    function toggleGameAudio() {
+      gameAudioEnabled = !gameAudioEnabled;
+      const btn = document.getElementById('game-btn-audio');
+      btn.innerHTML = gameAudioEnabled
+        ? '<i class="fa-solid fa-volume-high"></i>'
+        : '<i class="fa-solid fa-volume-xmark text-rose-400"></i>';
+    }
+
+    function spawnCelebrationBurst(subtitleText = 'Kaza Önlenerek Güvenlik Artırıldı!') {
+      const overlay = document.getElementById('celebration-overlay');
+      if (!overlay) return;
+      overlay.innerHTML = '';
+
+      // BRAVO! Pankartı
+      const banner = document.createElement('div');
+      banner.className = 'bravo-banner-anim absolute top-16 left-1/2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-amber-400 text-slate-950 font-extrabold shadow-2xl border-2 border-white text-center whitespace-nowrap';
+      banner.innerHTML = `
+        <div class="game-title text-2xl sm:text-3xl tracking-wider leading-none">BRAVO!</div>
+        <div class="text-[11px] font-bold mt-1 text-slate-900">${subtitleText}</div>
+      `;
+      overlay.appendChild(banner);
+
+      // Birden fazla 😝 emojisi patlaması
+      const emojiCount = 12;
+      for (let i = 0; i < emojiCount; i++) {
+        const el = document.createElement('div');
+        el.className = 'tongue-emoji-particle';
+        el.textContent = '😝';
+
+        const leftPct = 12 + ((i * 7.2) % 76);
+        const topPct = 42 + ((i % 3) * 14);
+        const tx = ((i % 2 === 0 ? 1 : -1) * (18 + (i % 4) * 14)) + 'px';
+        const ty = (-28 - (i % 4) * 16) + 'px';
+        const rot = ((i % 2 === 0 ? 1 : -1) * (12 + (i % 3) * 8)) + 'deg';
+
+        el.style.left = `${leftPct}%`;
+        el.style.top = `${topPct}%`;
+        el.style.setProperty('--tx', tx);
+        el.style.setProperty('--ty', ty);
+        el.style.setProperty('--rot', rot);
+        el.style.animationDelay = `${(i % 4) * 0.08}s`;
+
+        overlay.appendChild(el);
+      }
+
+      setTimeout(() => {
+        overlay.innerHTML = '';
+      }, 2350);
+    }
+
+    const chiefGameState = {
+      active: false,
+      budget: 150000,
+      safetyScore: 60,
+      preventedCount: 0,
+      accidentCount: 0,
+      timeLeft: 90,
+      sponsorReady: true,
+      sponsorTimer: 0,
+      activeHazards: [],
+      activeModalHazard: null,
+      loopInterval: null,
+      spawnInterval: null
+    };
+
+    const gameUpgrades = [
+      {
+        id: 'epdm_yard',
+        zone: 'game-zone-yard',
+        title: '20mm Dökme EPDM Kauçuk Zemin',
+        desc: 'TS EN 1177 uyumlu (CFH: 2.0m, HIC < 1000). Bahçe kafa travmalarını %75 azaltır.',
+        cost: 80000,
+        safetyGain: 12,
+        purchased: false,
+        zoneStatus: 'Zemin: 20mm EPDM (TS EN 1177 Uygun)',
+        zoneBadge: 'Gmax < 200g | HIC < 1000 ✓'
+      },
+      {
+        id: 'court_pads',
+        zone: 'game-zone-court',
+        title: 'Pota/Dikme Pedleri & Tekmelik Seti',
+        desc: 'Sünger/PVC koruma panoları ve tekmelikler tibia kırığı riskini %77 düşürür.',
+        cost: 55000,
+        safetyGain: 10,
+        purchased: false,
+        zoneStatus: 'Potalar PVC Pedli + Tekmelik Aktif',
+        zoneBadge: 'Kırık & Çarpma Riski -%77 ✓'
+      },
+      {
+        id: 'stair_strips',
+        zone: 'game-zone-stairs',
+        title: 'Kaydırmaz Bant & Küpeşte Yenileme',
+        desc: 'Merdiven ve koridorlardaki (%65.3) kayma/düşme kazalarını önler.',
+        cost: 35000,
+        safetyGain: 8,
+        purchased: false,
+        zoneStatus: 'Kaydırmaz Bantlar & Küpeşteler Tam',
+        zoneBadge: 'Kayma Riski Minimize Edildi ✓'
+      },
+      {
+        id: 'ankle_taping',
+        zone: 'game-zone-court',
+        title: 'Koruyucu Bandajlama (Taping) & Ağızlık',
+        desc: '1000 aktivitede 30 ayak bileği burkulmasını ve diş travmalarını (1.9x) önler.',
+        cost: 40000,
+        safetyGain: 8,
+        purchased: false,
+        zoneStatus: 'Tam Biyomekanik Koruma Aktif',
+        zoneBadge: 'Propriyosepsiyon & Taping ✓'
+      },
+      {
+        id: 'basement_rehab',
+        zone: 'game-zone-basement',
+        title: 'Atıl Bodrum İhyası (PU Zemin Salon)',
+        desc: 'Boş depoyu masa tenisi ve jimnastik salonuna dönüştürür (+45 öğrenci kapasitesi).',
+        cost: 120000,
+        safetyGain: 12,
+        purchased: false,
+        zoneStatus: 'Aktif Kapalı Spor Salonu (+45 Öğr.)',
+        zoneBadge: 'Esnek PU Zemin & Aydınlatma ✓'
+      }
+    ];
+
+    const gameScenarioPool = [
+      {
+        zone: 'game-zone-yard',
+        upgradeCounter: 'epdm_yard',
+        icon: 'fa-person-falling-burst',
+        color: 'bg-rose-600',
+        tag: 'TS EN 1177 ZEMİN UYARISI',
+        title: 'Yüksek Kaydırak Altında Zemin Aşınması!',
+        desc: '2.0 metre yüksekliğindeki oyun grubunun altındaki zemin sertleşmiş. Olası bir düşmede HIC değerinin 1000 eşiğini aşma (ölümcül kafa travması) riski var!',
+        options: [
+          { text: 'Bölgeyi hemen şeritle kapat ve 20mm EPDM kauçuk karo döşe (-25.000 ₺)', cost: 25000, correct: true, safety: 8, feedback: 'Harika! CFH 2.0m standardı sağlandı, HIC < 1000!' },
+          { text: 'Öğrencilere dikkatli olmalarını söyleyip açık bırak', cost: 0, correct: false, safety: -12, feedback: 'Kaza meydana geldi! Sert zeminde Gmax > 400g ölçüldü.' }
+        ]
+      },
+      {
+        zone: 'game-zone-court',
+        upgradeCounter: 'court_pads',
+        icon: 'fa-futbol',
+        color: 'bg-amber-600',
+        tag: 'BİYOMEKANİK KORUMA İHLALİ',
+        title: 'Okullar Arası Futbol Maçı Başlıyor!',
+        desc: 'Öğrencilerin yarısı tekmelik (shin guard) takmamış ve basketbol pota ayaklarında koruyucu sünger ped bulunmuyor.',
+        options: [
+          { text: 'Tekmelik zorunluluğu getir ve pota ayaklarına PVC ped sar (-15.000 ₺)', cost: 15000, correct: true, safety: 7, feedback: 'Tibia kırığı riski %77 azaltıldı, müsabaka güvenli!' },
+          { text: 'Maçın gecikmemesi için tekmeliksiz başlat', cost: 0, correct: false, safety: -10, feedback: 'Krampon darbesi sonucu kaval kemiği yaralanması yaşandı!' }
+        ]
+      },
+      {
+        zone: 'game-zone-stairs',
+        upgradeCounter: 'stair_strips',
+        icon: 'fa-stairs',
+        color: 'bg-blue-600',
+        tag: 'BİNA İÇİ RİSK (%65.3)',
+        title: 'Yağmurlu Havada Islak Merdiven Tehlikesi!',
+        desc: 'Teneffüs zili çaldı ve öğrenciler merdivenlere koşuyor. Islak basamaklarda kayma (%40.1) ve düşme riski kritik seviyede.',
+        options: [
+          { text: 'Nöbetçi öğretmenleri merdiven başına yönlendir ve kaydırmaz paspas ser (-5.000 ₺)', cost: 5000, correct: true, safety: 6, feedback: 'Bireysel davranışsal (%79.2) merdiven kazası önlendi!' },
+          { text: 'Hademenin ders bitiminde silmesini bekle', cost: 0, correct: false, safety: -9, feedback: 'İki öğrenci ıslak basamakta kayarak düştü!' }
+        ]
+      },
+      {
+        zone: 'game-zone-infirmary',
+        upgradeCounter: null,
+        icon: 'fa-triangle-exclamation',
+        color: 'bg-rose-700',
+        tag: 'ACİL DURUM & SOSYAL MEDYA KRİZİ',
+        title: 'Kafa Travması Şüphesi ve Viral Video!',
+        desc: 'Sahada başını çarpan bir öğrencide sersemlik var ve bir öğrenci videoyu sosyal medyada paylaştı. Veli grupları panikte!',
+        options: [
+          { text: 'Öğrenciyi kıpırdatmadan 112\'yi ara; Müdür "Tek Yetkili Ses" olarak şeffaf açıklama yapsın', cost: 0, correct: true, safety: 10, feedback: 'Mükemmel kriz yönetimi! 112 müdahale etti ve itibar korundu.' },
+          { text: 'Öğrenciyi revire yürüt ve antrenörün sosyal medyadan kendini savunmasını iste', cost: 0, correct: false, safety: -15, feedback: 'Hatalı müdahale! Travmalı hasta yürütülmez, kontrolsüz açıklama krizi büyüttü.' }
+        ]
+      },
+      {
+        zone: 'game-zone-court',
+        upgradeCounter: 'ankle_taping',
+        icon: 'fa-bandage',
+        color: 'bg-indigo-600',
+        tag: 'EKLEM STABİLİZASYONU',
+        title: 'Voleybol Takımında Eski Burkulma Öyküsü!',
+        desc: 'Geçmişte ayak bileği bağ yaralanması yaşayan 3 öğrenci sıçrama antrenmanına çıkacak.',
+        options: [
+          { text: 'Koruyucu ayak bileği bandajlaması (Taping) uygula (-8.000 ₺)', cost: 8000, correct: true, safety: 7, feedback: 'Propriyosepsiyon arttı, inversiyon burkulması önlendi!' },
+          { text: 'Sadece ısınma hareketleriyle antrenmana al', cost: 0, correct: false, safety: -8, feedback: 'Yere iniş anında ayak bileği inversiyon burkulması yaşandı!' }
+        ]
+      },
+      {
+        zone: 'game-zone-class',
+        upgradeCounter: null,
+        icon: 'fa-users-viewfinder',
+        color: 'bg-purple-600',
+        tag: 'DAVRANIŞSAL RİSK (%79.2)',
+        title: 'Sınıf İçi İtişme ve Sivri Sıra Köşeleri!',
+        desc: 'Araştırmalara göre kazaların %79.2\'si öğrenci davranışından, %59.9\'u sınıflarda meydana geliyor.',
+        options: [
+          { text: 'Sivri köşe koruyucular tak ve akran güvenliği bilinci eğitimi ver (-10.000 ₺)', cost: 10000, correct: true, safety: 6, feedback: 'Sınıf içi çarpma ve kesilme riski başarıyla düşürüldü!' },
+          { text: 'Sadece sınıf başkanına uyarı yaptır', cost: 0, correct: false, safety: -7, feedback: 'Sıra köşesine çarpma sonucu kesilme yaralanması oldu!' }
+        ]
+      }
+    ];
+
+    function renderGameShop() {
+      const shop = document.getElementById('game-upgrade-shop');
+      if (!shop) return;
+      shop.innerHTML = '';
+
+      gameUpgrades.forEach(upg => {
+        const canAfford = chiefGameState.active && chiefGameState.budget >= upg.cost;
+        const card = document.createElement('div');
+        card.className = `p-3 rounded-2xl border transition-all ${upg.purchased ? 'bg-emerald-950/30 border-emerald-700/50' : 'bg-slate-900 border-slate-800'}`;
+
+        card.innerHTML = `
+          <div class="flex justify-between items-start gap-2">
+            <div>
+              <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                ${upg.purchased ? '<i class="fa-solid fa-circle-check text-emerald-400"></i>' : ''}
+                ${upg.title}
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1 leading-snug">${upg.desc}</p>
+            </div>
+          </div>
+          <div class="mt-2.5 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-emerald-400">+${upg.safetyGain} Güvenlik Puanı</span>
+            ${upg.purchased
+              ? '<span class="px-2.5 py-1 bg-emerald-500/20 text-emerald-300 text-[11px] font-bold rounded-lg">KURULDU</span>'
+              : `<button type="button" onclick="buyGameUpgrade('${upg.id}')" ${!canAfford ? 'disabled' : ''} class="btn-game px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs rounded-xl">
+                  ${upg.cost.toLocaleString('tr-TR')} ₺
+                 </button>`
+            }
+          </div>
+        `;
+        shop.appendChild(card);
+      });
+    }
+
+    function buyGameUpgrade(id) {
+      if (!chiefGameState.active) return;
+      const upg = gameUpgrades.find(u => u.id === id);
+      if (!upg || upg.purchased || chiefGameState.budget < upg.cost) return;
+
+      chiefGameState.budget -= upg.cost;
+      upg.purchased = true;
+      chiefGameState.safetyScore = Math.min(100, chiefGameState.safetyScore + upg.safetyGain);
+      playGameSound('upgrade');
+      spawnCelebrationBurst(`${upg.title} Kuruldu! (+${upg.safetyGain} Puan)`);
+
+      const statusEl = document.getElementById('game-status-' + upg.zone.replace('game-', ''));
+      const badgeEl = document.getElementById('game-upgrade-badge-' + upg.zone.replace('game-', ''));
+      if (statusEl) statusEl.textContent = upg.zoneStatus;
+      if (badgeEl) badgeEl.textContent = upg.zoneBadge;
+
+      setGameTicker(`YATIRIM TAMAMLANDI: ${upg.title} kuruldu! (+${upg.safetyGain} Güvenlik Puanı)`);
+      updateGameHUD();
+      renderGameShop();
+    }
+
+    function requestGameSponsorship() {
+      if (!chiefGameState.sponsorReady || !chiefGameState.active) return;
+      chiefGameState.budget += 75000;
+      chiefGameState.sponsorReady = false;
+      chiefGameState.sponsorTimer = 20;
+      playGameSound('success');
+      spawnCelebrationBurst('EBYS & GSB Fonu Sağlandı! +75.000 ₺');
+      setGameTicker('AĞ YÖNETİŞİMİ: MEB EBYS onaylı yerel sponsorluk ve GSB protokolü ile +75.000 ₺ fon sağlandı!');
+      updateGameHUD();
+      renderGameShop();
+    }
+
+    function spawnGameHazard() {
+      if (!chiefGameState.active || chiefGameState.activeHazards.length >= 3 || chiefGameState.activeModalHazard) return;
+
+      const availableScenarios = gameScenarioPool.filter(sc => {
+        if (sc.upgradeCounter) {
+          const upg = gameUpgrades.find(u => u.id === sc.upgradeCounter);
+          if (upg && upg.purchased && Math.random() < 0.75) return false;
+        }
+        return !chiefGameState.activeHazards.some(ah => ah.zone === sc.zone);
+      });
+
+      if (availableScenarios.length === 0) return;
+      const scenario = availableScenarios[Math.floor(Math.random() * availableScenarios.length)];
+
+      const hazardObj = {
+        id: 'ghaz_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        ...scenario,
+        ttl: 14
+      };
+
+      chiefGameState.activeHazards.push(hazardObj);
+      playGameSound('alert');
+      renderGameHazards();
+      setGameTicker(`DİKKAT! ${scenario.title} — Haritadaki uyarı ikonuna tıklayıp müdahale edin!`);
+    }
+
+    function renderGameHazards() {
+      const layer = document.getElementById('game-hazard-layer');
+      if (!layer) return;
+      layer.innerHTML = '';
+      document.getElementById('game-active-hazards-badge').textContent = `Aktif Tehlike: ${chiefGameState.activeHazards.length}`;
+
+      chiefGameState.activeHazards.forEach(haz => {
+        const zoneEl = document.getElementById(haz.zone);
+        const mapEl = document.getElementById('game-campus-map');
+        if (!zoneEl || !mapEl) return;
+
+        const zRect = zoneEl.getBoundingClientRect();
+        const mRect = mapEl.getBoundingClientRect();
+
+        const leftPos = (zRect.left - mRect.left) + (zRect.width / 2) - 28;
+        const topPos = (zRect.top - mRect.top) + (zRect.height / 2) - 28;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.style.left = `${leftPos}px`;
+        btn.style.top = `${topPos}px`;
+        btn.className = `hazard-pin pointer-events-auto absolute w-14 h-14 rounded-full ${haz.color} text-white shadow-2xl border-4 border-white flex flex-col items-center justify-center cursor-pointer hover:scale-110 transition-transform`;
+        btn.innerHTML = `
+          <i class="fa-solid ${haz.icon} text-base"></i>
+          <span class="text-[10px] font-extrabold leading-none mt-0.5">${haz.ttl}s</span>
+        `;
+        btn.onclick = () => openGameHazardModal(haz);
+        layer.appendChild(btn);
+      });
+    }
+
+    function openGameHazardModal(haz) {
+      if (!chiefGameState.active) return;
+      chiefGameState.activeModalHazard = haz;
+      const modal = document.getElementById('game-event-modal');
+      document.getElementById('game-modal-tag').innerHTML = `<i class="fa-solid ${haz.icon}"></i> ${haz.tag}`;
+      document.getElementById('game-modal-title').textContent = haz.title;
+      document.getElementById('game-modal-desc').textContent = haz.desc;
+      document.getElementById('game-modal-timer-text').textContent = `Kalan Süre: ${haz.ttl}s`;
+
+      const optsDiv = document.getElementById('game-modal-options');
+      optsDiv.innerHTML = '';
+
+      haz.options.forEach(opt => {
+        const canAfford = chiefGameState.budget >= opt.cost;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = !canAfford;
+        btn.className = 'btn-game w-full text-left p-4 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-semibold text-white flex justify-between items-center gap-3';
+        btn.innerHTML = `
+          <span>${opt.text}</span>
+          <i class="fa-solid fa-chevron-right text-slate-400 shrink-0"></i>
+        `;
+        btn.onclick = () => resolveGameHazard(haz, opt);
+        optsDiv.appendChild(btn);
+      });
+
+      modal.classList.remove('hidden');
+    }
+
+    function resolveGameHazard(haz, opt) {
+      if (opt.cost > 0) chiefGameState.budget -= opt.cost;
+
+      if (opt.correct) {
+        chiefGameState.preventedCount++;
+        chiefGameState.safetyScore = Math.min(100, chiefGameState.safetyScore + opt.safety);
+        playGameSound('success');
+        showGameFloatingText(haz.zone, `+${opt.safety} Güvenlik!`, 'text-emerald-400');
+        spawnCelebrationBurst(`Kaza Önledin! (+${opt.safety} Güvenlik Puanı)`);
+      } else {
+        chiefGameState.accidentCount++;
+        chiefGameState.safetyScore = Math.max(0, chiefGameState.safetyScore + opt.safety);
+        playGameSound('error');
+        showGameFloatingText(haz.zone, `${opt.safety} Kaza!`, 'text-rose-400');
+      }
+
+      setGameTicker(opt.feedback);
+      removeGameHazard(haz.id);
+      closeGameModal();
+      updateGameHUD();
+      renderGameShop();
+
+      if (chiefGameState.safetyScore <= 0) {
+        endSafetyGame();
+      }
+    }
+
+    function removeGameHazard(id) {
+      chiefGameState.activeHazards = chiefGameState.activeHazards.filter(h => h.id !== id);
+      renderGameHazards();
+    }
+
+    function closeGameModal() {
+      chiefGameState.activeModalHazard = null;
+      const modal = document.getElementById('game-event-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function showGameFloatingText(zoneId, text, colorClass) {
+      const zoneEl = document.getElementById(zoneId);
+      if (!zoneEl) return;
+      const span = document.createElement('div');
+      span.className = `floating-feedback absolute top-1/2 left-1/2 font-extrabold text-sm ${colorClass} drop-shadow-md z-30 whitespace-nowrap`;
+      span.textContent = text;
+      zoneEl.appendChild(span);
+      setTimeout(() => span.remove(), 1100);
+    }
+
+    function setGameTicker(msg) {
+      const el = document.getElementById('game-radio-ticker');
+      if (el) el.textContent = msg;
+    }
+
+    function updateGameHUD() {
+      document.getElementById('game-hud-budget').textContent = chiefGameState.budget.toLocaleString('tr-TR') + ' ₺';
+      document.getElementById('game-hud-safety').textContent = `${chiefGameState.safetyScore} / 100`;
+      document.getElementById('game-hud-prevented').textContent = chiefGameState.preventedCount;
+      document.getElementById('game-hud-accidents').textContent = chiefGameState.accidentCount;
+      document.getElementById('game-hud-timer').textContent = `Süre: ${chiefGameState.timeLeft}s`;
+
+      const currentWeek = Math.min(12, Math.floor((90 - chiefGameState.timeLeft) / 7.5) + 1);
+      document.getElementById('game-hud-day').textContent = `1. DÖNEM - HAFTA ${currentWeek}`;
+
+      const btnSponsor = document.getElementById('game-btn-sponsor');
+      const cdText = document.getElementById('game-sponsor-cooldown');
+      if (chiefGameState.active && chiefGameState.sponsorReady) {
+        btnSponsor.disabled = false;
+        cdText.textContent = '+75.000 ₺';
+      } else {
+        btnSponsor.disabled = true;
+        cdText.textContent = chiefGameState.active ? `Bekle (${chiefGameState.sponsorTimer}s)` : '+75.000 ₺';
+      }
+    }
+
+    function startSafetyGame() {
+      chiefGameState.budget = 150000;
+      chiefGameState.safetyScore = 60;
+      chiefGameState.preventedCount = 0;
+      chiefGameState.accidentCount = 0;
+      chiefGameState.timeLeft = 90;
+      chiefGameState.sponsorReady = true;
+      chiefGameState.sponsorTimer = 0;
+      chiefGameState.activeHazards = [];
+      chiefGameState.activeModalHazard = null;
+
+      gameUpgrades.forEach(u => u.purchased = false);
+      document.getElementById('game-status-zone-yard').textContent = 'Zemin: Beton (Yüksek HIC!)';
+      document.getElementById('game-upgrade-badge-yard').textContent = 'Standart: TS EN 1177 Bekleniyor';
+      document.getElementById('game-status-zone-court').textContent = 'Potalar Korumasız';
+      document.getElementById('game-upgrade-badge-court').textContent = 'Ekipman: Tekmelik & Ped Eksik';
+      document.getElementById('game-status-zone-stairs').textContent = 'Kaydırmaz Bant Yok';
+      document.getElementById('game-upgrade-badge-stairs').textContent = 'Bina İçi 1. Sıra Risk';
+      document.getElementById('game-status-zone-basement').textContent = 'Kullanım Dışı Depo';
+      document.getElementById('game-upgrade-badge-basement').textContent = 'PU Zemin & Aydınlatma Bekliyor';
+
+      document.getElementById('game-start-overlay').classList.add('hidden');
+      closeGameModal();
+
+      chiefGameState.active = true;
+      initGameAudio();
+      renderGameShop();
+      renderGameHazards();
+      updateGameHUD();
+      setGameTicker('GÖREV BAŞLADI! Haritada beliren tehlike pinlerine tıklayın ve tesis yatırımlarıyla güvenliği artırın.');
+
+      setTimeout(spawnGameHazard, 1100);
+
+      clearInterval(chiefGameState.loopInterval);
+      clearInterval(chiefGameState.spawnInterval);
+
+      chiefGameState.loopInterval = setInterval(() => {
+        if (!chiefGameState.active) return;
+
+        chiefGameState.timeLeft--;
+        if (!chiefGameState.sponsorReady) {
+          chiefGameState.sponsorTimer--;
+          if (chiefGameState.sponsorTimer <= 0) chiefGameState.sponsorReady = true;
+        }
+
+        for (let i = chiefGameState.activeHazards.length - 1; i >= 0; i--) {
+          chiefGameState.activeHazards[i].ttl--;
+          if (chiefGameState.activeModalHazard && chiefGameState.activeModalHazard.id === chiefGameState.activeHazards[i].id) {
+            document.getElementById('game-modal-timer-text').textContent = `Kalan Süre: ${chiefGameState.activeHazards[i].ttl}s`;
+          }
+          if (chiefGameState.activeHazards[i].ttl <= 0) {
+            const expired = chiefGameState.activeHazards[i];
+            chiefGameState.accidentCount++;
+            chiefGameState.safetyScore = Math.max(0, chiefGameState.safetyScore - 10);
+            playGameSound('error');
+            showGameFloatingText(expired.zone, '-10 Müdahale Gecikti!', 'text-rose-400');
+            setGameTicker(`GEÇ KALINDI! ${expired.title} nedeniyle okulda kaza meydana geldi!`);
+            if (chiefGameState.activeModalHazard && chiefGameState.activeModalHazard.id === expired.id) {
+              closeGameModal();
+            }
+            chiefGameState.activeHazards.splice(i, 1);
+          }
+        }
+
+        renderGameHazards();
+        updateGameHUD();
+
+        if (chiefGameState.timeLeft <= 0 || chiefGameState.safetyScore <= 0) {
+          endSafetyGame();
+        }
+      }, 1000);
+
+      chiefGameState.spawnInterval = setInterval(() => {
+        if (chiefGameState.active) spawnGameHazard();
+      }, 5500);
+    }
+
+    function endSafetyGame() {
+      chiefGameState.active = false;
+      clearInterval(chiefGameState.loopInterval);
+      clearInterval(chiefGameState.spawnInterval);
+      closeGameModal();
+      renderGameShop();
+      updateGameHUD();
+
+      const overlay = document.getElementById('game-start-overlay');
+      document.getElementById('game-overlay-title').textContent =
+        chiefGameState.safetyScore <= 0 ? 'GÖREV SONLANDI (KRİTİK RİSK)' : 'DÖNEM KARNESİ TAMAMLANDI!';
+      document.getElementById('game-overlay-subtitle').textContent =
+        chiefGameState.safetyScore >= 80
+          ? 'Tebrikler Şef! TS EN 1177 standartları, biyomekanik korumalar ve etkin kriz yönetimiyle örnek bir güvenli okul oluşturdunuz.'
+          : 'Dönem sona erdi. Kaza oranlarını daha da düşürmek için EPDM zemin ve koruyucu ekipman yatırımlarına öncelik verin.';
+
+      document.getElementById('game-gameover-stats').classList.remove('hidden');
+      document.getElementById('game-end-safety').textContent = `${chiefGameState.safetyScore}/100`;
+      document.getElementById('game-end-prevented').textContent = chiefGameState.preventedCount;
+
+      let rank = 'C - GELİŞTİRİLMELİ';
+      if (chiefGameState.safetyScore >= 85 && chiefGameState.accidentCount <= 1) rank = 'S+ GÜVENLİK LİDERİ';
+      else if (chiefGameState.safetyScore >= 70) rank = 'A - BAŞARILI ŞEF';
+      else if (chiefGameState.safetyScore >= 50) rank = 'B - ORTA DÜZEY';
+      document.getElementById('game-end-rank').textContent = rank;
+
+      document.getElementById('game-start-btn-text').textContent = 'YENİDEN OYNA';
+      overlay.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // SAYFA YÜKLENDİĞİNDE BAŞLATMA
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      updateHeaderMetrics();
+      resizeDropCanvas();
+      updatePhysicsSim();
+      recalculateEpidemiology();
+      updateBiomechanics();
+      renderAuditMatrix();
+      updateIdleSpaceSim();
+      renderCrisisStage();
+      renderMindmap();
+      renderGameShop();
+      updateGameHUD();
+    });
+
+    window.addEventListener('resize', () => {
+      resizeDropCanvas();
+      drawDropScene();
+      if (chiefGameState.active) {
+        renderGameHazards();
+      }
+    });
+  </script>
+</body>
+</html>
